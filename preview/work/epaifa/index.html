@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Epaifa Mall · 跨境批发 · 移动端产品设计 · 2024 | YOYANT</title><link rel="stylesheet" href="/assets/preview-commerce-cases.css"></head><body>
+<header><a class="brand" href="/preview/home-compact/">YOYANT<b>.</b></a><a href="/en/preview/work/epaifa/" hreflang="en">English</a></header>
+<main><div class="hero"><div><div class="eyebrow">跨境批发 · 移动端产品设计 · 2024</div><h1>Epaifa Mall</h1><p>同一批货，仓库按箱清点，销售按规格报价。Epaifa 用库存把采购补货和订单履约接在一起。</p><div class="meta">设计范围 46 屏 · 3 张界面全貌、5 张操作局部、1 张仓储示意图</div></div><figure><a href="/preview/work/epaifa/images/warehouse.webp"><img src="/preview/work/epaifa/images/warehouse.webp" alt="仓库输送线场景示意"></a><figcaption>仓库输送线场景示意</figcaption></figure></div>
+<nav aria-label="本页看点"><a href="#flow">采购与库存</a><a href="#orders">订单与履约</a></nav>
+<section id="flow"><h2>收货时，哪些货能计入库存？</h2><p>仓库从采购单接收任务，逐箱清点。遇到不良品可附图上报，清点结果回写库存。库存不足时，补货建议把老板带回采购。</p><div class="grid">
+<figure><a href="/preview/work/epaifa/images/menu.webp"><img src="/preview/work/epaifa/images/menu.webp" loading="lazy" alt="从业务菜单进入采购或仓库"></a><figcaption>从业务菜单进入采购或仓库</figcaption></figure>
+<figure><a href="/preview/work/epaifa/images/inbound-layout-full.webp"><img loading="lazy" src="/preview/work/epaifa/images/inbound-layout-full.webp" data-full="/preview/work/epaifa/images/inbound-layout-full.webp" alt="采购入库按箱清点，可上报不良品，再提交入库"></a><figcaption>采购入库按箱清点，可上报不良品，再提交入库</figcaption></figure>
+<figure><a href="/preview/work/epaifa/images/damage.webp"><img src="/preview/work/epaifa/images/damage.webp" loading="lazy" alt="入库发现异常时上传凭证照片"></a><figcaption>入库发现异常时上传凭证照片</figcaption></figure>
+<figure><a href="/preview/work/epaifa/images/replenishment.webp"><img src="/preview/work/epaifa/images/replenishment.webp" loading="lazy" alt="结合销量和现有库存查看补货建议"></a><figcaption>结合销量和现有库存查看补货建议</figcaption></figure>
+</div></section>
+<section id="orders"><h2>从选规格下单到售后退货</h2><p>同款货品可选不同规格，订货量决定阶梯价。仓库按现货库存拣货，负库存时提示不能发货。销售在结账页核对应收与实收。遇到退货时，按商品逐项核对可退数量。</p><div class="grid">
+<figure><a href="/preview/work/epaifa/images/variants.webp"><img src="/preview/work/epaifa/images/variants.webp" loading="lazy" alt="按材质和颜色选择订货规格"></a><figcaption>按材质和颜色选择订货规格</figcaption></figure>
+<figure><a href="/preview/work/epaifa/images/picking-layout-full.webp"><img loading="lazy" src="/preview/work/epaifa/images/picking-layout-full.webp" data-full="/preview/work/epaifa/images/picking-layout-full.webp" alt="拣货单对照现货与待发数量，负库存时提示不能发货"></a><figcaption>拣货单对照现货与待发数量，负库存时提示不能发货</figcaption></figure>
+<figure><a href="/preview/work/epaifa/images/checkout-layout-full.webp"><img loading="lazy" src="/preview/work/epaifa/images/checkout-layout-full.webp" data-full="/preview/work/epaifa/images/checkout-layout-full.webp" alt="结账时核对货款、费用、应收与实收，可存草稿或完成"></a><figcaption>结账时核对货款、费用、应收与实收，可存草稿或完成</figcaption></figure>
+<figure><a href="/preview/work/epaifa/images/returns.webp"><img src="/preview/work/epaifa/images/returns.webp" loading="lazy" alt="逐项核对可退数量并选择退货件数"></a><figcaption>逐项核对可退数量并选择退货件数</figcaption></figure>
+</div></section>
+<section><h2>讨论类似项目</h2><p>规划批发系统时，带一张采购单和一张销售单来。我们可以一起梳理两端的数量、单位和异常状态。</p><div class="actions"><a href="/preview/home-compact/#contact">联系远洋软件 →</a><a href="/preview/work/tarmeer/">相关案例 · Tarmeer</a></div></section></main><footer><a href="/preview/home-compact/">← 返回精简版首页</a></footer>
+<dialog aria-label="界面大图"><header><button class="prev" aria-label="上一张">‹</button><span aria-live="polite"></span><button class="next" aria-label="下一张">›</button><button class="close" aria-label="关闭">×</button></header><div class="viewer"><img alt=""></div></dialog>
+<script>
+const pictures = Array.from(document.querySelectorAll('figure a'));
+const dialog = document.querySelector('dialog');
+const large = dialog.querySelector('img');
+let current = 0;
+function show(index) {
+  current = (index + pictures.length) % pictures.length;
+  const link = pictures[current];
+  large.src = link.href;
+  large.alt = link.querySelector('img').alt;
+  large.classList.toggle('tall', link.querySelector('img').hasAttribute('data-full'));
+  dialog.querySelector('span').textContent = large.alt;
+  dialog.querySelector('.viewer').scrollTop = 0;
+}
+pictures.forEach((link, index) => link.addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  show(index);
+  dialog.showModal();
+}));
+dialog.querySelector('.close').onclick = () => dialog.close();
+dialog.querySelector('.prev').onclick = () => show(current - 1);
+dialog.querySelector('.next').onclick = () => show(current + 1);
+dialog.addEventListener('keydown', event => {
+  if (event.key === 'ArrowRight') show(current + 1);
+  if (event.key === 'ArrowLeft') show(current - 1);
+});
+</script></body></html>

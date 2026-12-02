@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>AVATAR · iOS · Product and interaction design · 2025 | YOYANT</title><link rel="stylesheet" href="/assets/preview-commerce-cases.css"></head><body>
+<header><a class="brand" href="/en/preview/home-compact/">YOYANT<b>.</b></a><a href="/preview/work/avatar/" hreflang="zh-CN">中文</a></header>
+<main><div class="hero"><div><div class="eyebrow">iOS · Product and interaction design · 2025</div><h1>AVATAR</h1><p>How does someone find a character and start a conversation? AVATAR brings discovery, chat controls and character settings together in one iOS interface.</p><div class="meta">Scope · Information architecture, UI and membership design</div></div><figure><a href="/uploads/webp/avatar-showcase.webp"><img src="/uploads/webp/avatar-showcase.webp" alt="Character browsing, profile and conversation designs"></a><figcaption>Character browsing, profile and conversation designs</figcaption></figure></div>
+<nav aria-label="On this page"><a href="#discover">Discovery</a><a href="#chat">Chat & settings</a><a href="#plans">Membership</a></nav>
+<section id="discover"><h2>Choosing someone to talk to</h2><p>World groups characters by theme, while rankings offer a list to browse. The featured card pairs an opening message with a hold-to-talk control.</p><div class="grid"><figure><a href="/uploads/webp/avatar-home3.webp"><img src="/uploads/webp/avatar-home3.webp" loading="lazy" alt="Home combines featured content and rankings"></a><figcaption>Home combines featured content and rankings</figcaption></figure>
+<figure><a href="/uploads/webp/avatar-world.webp"><img src="/uploads/webp/avatar-world.webp" loading="lazy" alt="Browse themed character collections"></a><figcaption>Browse themed character collections</figcaption></figure>
+<figure><a href="/uploads/webp/avatar-ranking.webp"><img src="/uploads/webp/avatar-ranking.webp" loading="lazy" alt="Compare characters in a ranked list"></a><figcaption>Compare characters in a ranked list</figcaption></figure>
+<figure><a href="/uploads/webp/avatar-featured.webp"><img src="/uploads/webp/avatar-featured.webp" loading="lazy" alt="Read the introduction and hold to talk"></a><figcaption>Read the introduction and hold to talk</figcaption></figure></div></section>
+<section id="chat"><h2>Controls within the conversation</h2><p>Character art stays behind the exchange. The microphone sits beside the message field, while feedback controls sit directly below a reply. Open the screens to compare their placement.</p><div class="grid"><figure><a href="/uploads/webp/avatar-chat.webp"><img src="/uploads/webp/avatar-chat.webp" loading="lazy" alt="Message bubbles over the character scene"></a><figcaption>Message bubbles over the character scene</figcaption></figure>
+<figure><a href="/uploads/webp/avatar-chatactions.webp"><img src="/uploads/webp/avatar-chatactions.webp" loading="lazy" alt="Reply controls above the message composer"></a><figcaption>Reply controls above the message composer</figcaption></figure>
+<figure><a href="/uploads/webp/avatar-chatposter.webp"><img src="/uploads/webp/avatar-chatposter.webp" loading="lazy" alt="Intimacy progress above the image collection"></a><figcaption>Intimacy progress above the image collection</figcaption></figure>
+<figure><a href="/uploads/webp/avatar-charprofile.webp"><img src="/uploads/webp/avatar-charprofile.webp" loading="lazy" alt="Start a chat from the profile"></a><figcaption>Start a chat from the profile</figcaption></figure>
+<figure><a href="/uploads/webp/avatar-charinfo.webp"><img src="/uploads/webp/avatar-charinfo.webp" loading="lazy" alt="Read the character’s background"></a><figcaption>Read the character’s background</figcaption></figure>
+<figure><a href="/uploads/webp/avatar-setavatar.webp"><img src="/uploads/webp/avatar-setavatar.webp" loading="lazy" alt="Frame and preview a character image"></a><figcaption>Frame and preview a character image</figcaption></figure></div></section>
+<section id="plans"><h2>What can someone review before subscribing?</h2><p>Pro and Ultra each present benefits, billing options and a subscription button. Compare what a prospective subscriber can see on each screen.</p><div class="grid"><figure><a href="/uploads/webp/avatar-sub-pro.webp"><img src="/uploads/webp/avatar-sub-pro.webp" loading="lazy" alt="Pro benefits and billing periods"></a><figcaption>Pro benefits and billing periods</figcaption></figure>
+<figure><a href="/uploads/webp/avatar-sub-ultra.webp"><img src="/uploads/webp/avatar-sub-ultra.webp" loading="lazy" alt="Ultra benefits and plan selection"></a><figcaption>Ultra benefits and plan selection</figcaption></figure></div></section>
+<section><h2>Discuss a similar project</h2><p>For a character app, bring a first conversation. We can use it to decide which actions belong in chat and which belong on the profile.</p><div class="actions"><a href="/en/preview/home-compact/#contact">Contact YOYANT →</a><a href="/en/work/avatar/">Original case study</a><a href="/en/preview/work/epaifa/">Related work · Epaifa Mall</a></div></section></main><footer><a href="/en/preview/home-compact/">← Back to the compact homepage</a></footer>
+<dialog aria-label="Screen viewer"><header><button class="prev" aria-label="Previous image">‹</button><span aria-live="polite"></span><button class="next" aria-label="Next image">›</button><button class="close" aria-label="Close">×</button></header><div class="viewer"><img alt=""></div></dialog>
+<script>
+const pictures = Array.from(document.querySelectorAll('figure a'));
+const dialog = document.querySelector('dialog');
+const large = dialog.querySelector('img');
+let current = 0;
+function show(index) {
+  current = (index + pictures.length) % pictures.length;
+  const link = pictures[current];
+  large.src = link.href;
+  large.alt = link.querySelector('img').alt;
+  large.classList.toggle('tall', link.closest('.wide') !== null);
+  dialog.querySelector('span').textContent = large.alt;
+  dialog.querySelector('.viewer').scrollTop = 0;
+}
+pictures.forEach((link, index) => link.addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  show(index);
+  dialog.showModal();
+}));
+dialog.querySelector('.close').onclick = () => dialog.close();
+dialog.querySelector('.prev').onclick = () => show(current - 1);
+dialog.querySelector('.next').onclick = () => show(current + 1);
+dialog.addEventListener('keydown', event => {
+  if (event.key === 'ArrowRight') show(current + 1);
+  if (event.key === 'ArrowLeft') show(current - 1);
+});
+</script></body></html>

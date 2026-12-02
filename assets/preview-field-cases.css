@@ -1,0 +1,42 @@
+/* Portfolio previews share navigation. Each case keeps its own reading scale. */
+.skip { position: absolute; top: 8px; left: 12px; z-index: 2; padding: 9px 16px; background: white; color: #162131; transform: translateY(-150%); }
+.skip:focus { transform: none; }
+.ots-preview .case-hero img { object-position: top; aspect-ratio: 2.05; }
+.ots-preview .highlight-copy a,.ots-preview figure figcaption a { color: var(--accent); text-underline-offset: .22em; }
+.ots-preview figure figcaption { margin-top: 8px; font-size: .9rem; color: var(--muted); }
+.ots-preview .case-hero { padding-top: clamp(24px,5vw,76px); }
+.field { --bg: #f5f5f1; --ink: #162328; --muted: #425459; --surface: white; --line: #c2cac7; --accent: #994420; color-scheme: light; }
+.field.nanhai { --bg: #faf7ee; --ink: #223e36; --accent: #983d2c; --muted: #4e6054; --line: #c7cbbd; }
+.field .wrap { max-width: 1160px; }
+.field h1 { font-size: clamp(36px,5.6vw,76px); letter-spacing: -.04em; }
+.field h2 { font-size: clamp(25px,3.4vw,46px); letter-spacing: -.032em; margin-bottom: 16px; }
+.nanhai h1,.nanhai h2 { font-family: Georgia,'Songti SC',serif; }
+.field p { max-width: 72ch; }
+.field .intro { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(20px,4vw,64px); align-items: center; padding-block: clamp(28px,5vw,72px); }
+.field .intro .eyebrow { margin-bottom: 12px; }
+.field .intro p:last-child { margin-top: 16px; color: var(--muted); }
+.field figure img { width: 100%; }
+.field figcaption { color: var(--muted); font-size: .94rem; margin-top: 8px; }
+.field figure a { display: block; }
+.field .routes { display: flex; flex-wrap: wrap; gap: 4px 22px; padding: 12px 0; border-block: 1px solid var(--line); }
+.field a { text-underline-offset: .24em; }
+.field .routes a,.field .destination { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 650; }
+.field section { padding-block: clamp(30px,5vw,72px); border-bottom: 1px solid var(--line); }
+.field .gallery { margin: 22px 0 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px; }
+.field .plates { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.field table { width: 100%; border-collapse: collapse; margin-top: 22px; font-variant-numeric: tabular-nums; }
+.field caption { text-align: left; font-weight: 700; padding-bottom: 8px; }
+.field th,.field td { text-align: left; padding: 10px; border-bottom: 1px solid var(--line); }
+.field thead { background: #263c42; color: white; }
+.field tbody th { overflow-wrap: anywhere; }
+.field .case-footer { margin-top: 28px; }
+@media (max-width:700px) {
+  .field .intro,.field .gallery { grid-template-columns: 1fr; }
+  .field .intro { gap: 16px; }
+  .field .case-nav .wrap,.ots-preview .case-nav .wrap { flex-direction: row; padding-block: 8px; }
+  .field .case-nav-links,.ots-preview .case-nav-links { gap: 12px; flex-wrap: wrap; }
+  .field .plates { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .field th,.field td { padding: 8px 4px; font-size: .88rem; }
+}
+.ots-preview .routes { width: min(calc(100% - 2 * var(--gutter)),var(--width)); margin: 0 auto 28px; text-align: center; }
+.case-nav-links a { display: inline-flex; min-height: 44px; align-items: center; }
