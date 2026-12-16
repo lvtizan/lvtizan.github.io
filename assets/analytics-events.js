@@ -1,63 +1,90 @@
-/* Meaningful GA4 interactions for the YOYANT marketing site. */
+/* Chinese site interactions. Only fixed categories enter the existing GA4 queue. */
 (function () {
   'use strict';
 
-  function track(name, parameters) {
-    if (typeof window.gtag !== 'function') return;
-    window.gtag('event', name, Object.assign({ page_language: document.documentElement.lang || 'zh-CN' }, parameters));
-  }
+  if (document.documentElement.lang !== 'zh-CN' || window.__yoyantEventsBound) return;
+  window.__yoyantEventsBound = true;
 
-  document.addEventListener('click', function (event) {
-    var wechatCopy = event.target.closest('[onclick*="copyWechat"]');
-    if (wechatCopy) {
-      track('contact_start', { contact_method: 'wechat_copy' });
-      return;
-    }
+  var featured = ['ots', 'epaifa', 'veinscope', 'avatar', 'tarmeer', 'kst-oilfield', 'nanhai'];
+  var cases = featured.concat(['aveline', 'cadence', 'goldenfields', 'preciform', 'reson', 'sunvolt', 'vitalink', 'yunshang']);
 
-    var link = event.target.closest('a');
-    if (!link) return;
-
-    var href = link.getAttribute('href') || '';
-    var label = (link.textContent || link.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 100);
-
-    if (href.indexOf('mailto:') === 0) {
-      track('contact_start', { contact_method: 'email', link_text: label });
-      return;
-    }
-    if (href.indexOf('tel:') === 0) {
-      track('contact_start', { contact_method: 'phone', link_text: label });
-      return;
-    }
-    if (href.indexOf('wa.me/') !== -1) {
-      track('contact_start', { contact_method: 'whatsapp', link_text: label });
-      return;
-    }
-    if (href === '#concierge') {
-      track('consultation_view', { link_text: label });
-      return;
-    }
-    if (link.classList.contains('language-switch')) {
-      track('language_switch', { destination: href });
-      return;
-    }
-    if (/\/work\//.test(href)) {
-      track('select_content', { content_type: 'case_study', item_id: href, link_text: label });
-    }
-  });
-
-  var sentDepths = {};
-  function recordScrollDepth() {
-    var root = document.documentElement;
-    var scrollable = root.scrollHeight - window.innerHeight;
-    if (scrollable <= 0) return;
-    var depth = Math.round((window.scrollY / scrollable) * 100);
-    [50, 90].forEach(function (milestone) {
-      if (depth >= milestone && !sentDepths[milestone]) {
-        sentDepths[milestone] = true;
-        track('scroll_depth', { percent_scrolled: milestone });
-      }
+  function featuredId(path) {
+    return featured.find(function (slug) {
+      return path === '/preview/work/' + slug + '/';
     });
   }
 
-  window.addEventListener('scroll', recordScrollDepth, { passive: true });
+  function track(name, fields) {
+    try {
+      if (typeof window.gtag === 'function') window.gtag('event', name, fields);
+    } catch (_) {
+      // Analytics is optional. Never retry or interfere with the contact action.
+    }
+  }
+
+  function intent(method) {
+    track('contact_intent', { method: method });
+  }
+
+  document.addEventListener('click', function (event) {
+    var target = event.target;
+    if (!(target instanceof Element) || target.closest('#tipClose')) return;
+
+    var opener = target.closest('#voyant-consult #chatLaunch, #voyant-consult #chatTip');
+    if (opener) {
+      var panel = document.querySelector('#voyant-consult #chatPanel');
+      if (!panel || panel.classList.contains('open')) return;
+      // Allow the widget's own click handler to run before confirming the transition.
+      setTimeout(function () {
+        if (panel.isConnected && panel.classList.contains('open')) {
+          track('consultation_open', { entry: opener.id === 'chatTip' ? 'tip' : 'launcher' });
+        }
+      }, 0);
+      return;
+    }
+    if (target.closest('#voyant-consult #wxCopy, button[onclick="copyWechat()"]')) {
+      return intent('wechat_copy');
+    }
+
+    var link = target.closest('a[href]');
+    if (!link) return;
+    if (link.protocol === 'mailto:') return intent('email');
+    if (link.protocol === 'tel:') return intent('phone');
+    if (link.protocol === 'https:' && link.host === 'wa.me') return intent('whatsapp');
+    if (link.origin !== location.origin) return;
+
+    if (link.matches('.language-switch, .yoyant-language-switch') && link.pathname.startsWith('/en/')) {
+      return track('language_switch', { destination: 'en' });
+    }
+    // Demo sites also have local #contact sections and links back to their own home.
+    if (link.hash === '#contact' || link.hash === '#concierge') {
+      if (/^\/(?:about\/|services\/(?:software|web)\/)?(?:index\.html)?$/.test(link.pathname)) {
+        return intent('anchor');
+      }
+      return;
+    }
+    var id = featuredId(link.pathname) || cases.find(function (slug) {
+      return link.pathname === '/work/' + slug + '/';
+    });
+    if (id && !location.pathname.startsWith('/work/' + id + '/')) {
+      track('select_content', { content_type: 'case_study', item_id: id });
+    }
+  }, true);
+
+  // Native validation precedes submit. Neither the button label nor HTTP 2xx proves delivery.
+  document.addEventListener('submit', function (event) {
+    if (event.target instanceof HTMLFormElement && event.target.matches('#voyant-consult #chatForm')) {
+      intent('message');
+    }
+  }, true);
+
+  // A new landing from a featured detail signals interest only.
+  if (location.pathname !== '/' || (location.hash !== '#contact' && location.hash !== '#concierge')) return;
+  if (!document.referrer || !window.performance || !performance.getEntriesByType) return;
+  var navigation = performance.getEntriesByType('navigation')[0];
+  if (!navigation || navigation.type !== 'navigate') return;
+  var source = new URL(document.referrer);
+  if (source.origin !== location.origin) return;
+  var returnedId = featuredId(source.pathname);
+  if (returnedId) track('case_contact_return', { item_id: returnedId });
 })();
