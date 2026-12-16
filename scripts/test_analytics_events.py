@@ -58,6 +58,9 @@ class Analytics(unittest.TestCase):
         return self.page.evaluate('''() => dataLayer.filter(x=>x[0]==='event').map(x=>[x[1],x[2]])''')
 
     def expect(self, name, **fields):
+        if name == 'consultation_open':
+            # The panel can be visible before the deferred event reaches GA.
+            self.page.wait_for_function("dataLayer.some(x=>x[0]==='event' && x[1]==='consultation_open')")
         self.assertEqual(self.events(), [[name, fields]])
         self.page.evaluate('dataLayer.length=0')
 
@@ -78,8 +81,8 @@ class Analytics(unittest.TestCase):
             if self.page.locator('#chatLaunch').count():
                 widgets += 1
                 self.page.locator('#chatLaunch').evaluate('el=>el.click()')
-                if self.events() != [['consultation_open', {'entry': 'launcher'}]]:
-                    missing.append(path + ' widget')
+                with self.subTest(path=path):
+                    self.expect('consultation_open', entry='launcher')
         self.assertEqual(widgets, 28)
         self.assertFalse(missing, f'{len(missing)} missing page/widget checks')
 
@@ -135,16 +138,40 @@ class Analytics(unittest.TestCase):
         self.page.locator('a[href="#contact"]').first.evaluate('el=>el.click()')
         self.assertEqual(self.events(), [])
 
+    def test_featured_paths(self):
+        self.session()
+        self.visit()
+        self.page.add_script_tag(url=SCRIPT)
+        for slug in FEATURED:
+            with self.subTest(slug=slug):
+                self.page.evaluate('dataLayer.length=0')
+                path = f'/work/{slug}/'
+                self.dynamic_link(path + '?source=PRIVATE#PRIVATE')
+                self.expect('select_content', content_type='case_study', item_id=slug)
+                self.dynamic_link('/preview' + path)
+                self.assertEqual(self.events(), [])
+
+    def test_featured_referrers(self):
+        self.session()
+        for slug in FEATURED:
+            with self.subTest(slug=slug):
+                ref = ORIGIN + f'/work/{slug}/?source=PRIVATE'
+                self.page.goto('about:blank')
+                self.page.goto(ORIGIN + '/#contact', referer=ref)
+                self.assertEqual(self.page.evaluate('document.referrer'), ref)
+                self.expect('case_contact_return', item_id=slug)
+
     def test_featured_cards(self):
         for mobile in (False, True):
             self.session(mobile)
             self.visit()
             page = self.page
             page.add_script_tag(url=SCRIPT)
-            self.assertEqual(page.locator('.project-card[href^="/preview/work/"]').count(), 7)
+            self.assertEqual(page.locator('.project-card[href^="/preview/work/"]').count(), 0)
             for slug in FEATURED:
                 with self.subTest(mobile=mobile, slug=slug):
-                    card = page.locator(f'.project-card[href="/preview/work/{slug}/"]')
+                    card = page.locator(f'.project-card[href="/work/{slug}/"]')
+                    self.assertEqual(card.count(), 1)
                     card.tap() if mobile else card.click()
                     self.expect('select_content', content_type='case_study', item_id=slug)
             for y in (100000, 0, 100000):
@@ -155,12 +182,65 @@ class Analytics(unittest.TestCase):
                 self.assertEqual(page.evaluate('scrollY > 0'), bool(y))
             self.assertEqual(self.events(), [])
 
+    def test_english_cards(self):
+        self.session()
+        self.visit('/en/')
+        self.assertEqual(self.page.locator('.project-card[href^="/en/preview/work/"]').count(), 0)
+        for slug in FEATURED:
+            with self.subTest(slug=slug):
+                card = self.page.locator(f'.project-card[href="/en/work/{slug}/"]')
+                self.assertEqual(card.count(), 1)
+                card.click()
+                self.assertEqual(self.events(), [])
+
+    def test_featured_language_switch(self):
+        self.session()
+        for slug in FEATURED:
+            with self.subTest(slug=slug):
+                self.visit(f'/work/{slug}/')
+                switch = self.page.locator(f'a[href="/en/work/{slug}/"]')
+                self.assertEqual(switch.count(), 1)
+                switch.click()
+                self.expect('language_switch', destination='en')
+                for href in ['https://other.invalid/en/work/ots/', '/work/PRIVATE/', '/en/work/PRIVATE/']:
+                    self.dynamic_link(href, 'en')
+                self.assertEqual(self.events(), [])
+
+    def test_featured_details(self):
+        self.session()
+        page = self.page
+        self.visit()
+        configs = "dataLayer.filter(x=>x[0]==='config').map(x=>x[1])"
+        ga, = page.evaluate(configs)
+        self.assertRegex(ga, r'^G-[A-Z0-9]+$')
+        for prefix, lang in [('', 'zh-CN'), ('/en', 'en')]:
+            for slug in FEATURED:
+                with self.subTest(lang=lang, slug=slug):
+                    self.visit(f'{prefix}/preview/work/{slug}/')
+                    preview = ' '.join(page.locator('main').text_content().split())
+                    self.assertTrue(preview)
+                    self.visit(f'{prefix}/work/{slug}/')
+                    self.assertEqual(page.locator('html').get_attribute('lang'), lang)
+                    self.assertEqual(page.locator(f'script[src="https://www.googletagmanager.com/gtag/js?id={ga}"]').count(), 1)
+                    self.assertEqual(page.evaluate(configs), [ga])
+                    self.assertEqual(page.locator('script[src*="analytics-events.js"]').count(), int(lang == 'zh-CN'))
+                    self.assertEqual(page.locator('script[src*="consult-widget.js"]').count(), 1)
+                    page.click('#chatLaunch')
+                    page.wait_for_selector('#chatPanel.open')
+                    if lang == 'zh-CN':
+                        self.expect('consultation_open', entry='launcher')
+                    else:
+                        self.assertEqual(self.events(), [])
+                    self.assertEqual(' '.join(page.locator('main').text_content().split()), preview)
+
     def test_case_return(self):
         self.session()
         page = self.page
         for slug in FEATURED:
             with self.subTest(slug=slug):
-                page.goto(ORIGIN + f'/preview/work/{slug}/')
+                self.visit(f'/work/{slug}/')
+                self.dynamic_link(f'/work/{slug}/#PRIVATE')
+                self.assertEqual(self.events(), [])
                 anchor = '#concierge' if slug == 'veinscope' else '#contact'
                 page.evaluate('window.allowNavigation = true')
                 page.locator(f'a[href="/{anchor}"]').first.click()
@@ -177,9 +257,11 @@ class Analytics(unittest.TestCase):
 
     def test_return_exclusions(self):
         self.session()
-        detail = ORIGIN + '/preview/work/ots/'
-        for ref, destination in [('', '/#contact'), ('https://other.invalid/preview/work/ots/', '/#contact'),
-                                 (ORIGIN + '/work/ots/', '/#contact'), (detail + 'extra/', '/#contact'),
+        detail = ORIGIN + '/work/ots/'
+        for ref, destination in [('', '/#contact'), ('https://other.invalid/work/ots/', '/#contact'),
+                                 (ORIGIN + '/preview/work/ots/', '/#contact'), (detail + 'extra/', '/#contact'),
+                                 (ORIGIN + '/en/work/ots/', '/#contact'), (detail.rstrip('/'), '/#contact'),
+                                 (ORIGIN + '/work/sunvolt/', '/#contact'), (ORIGIN + '/work/PRIVATE/', '/#contact'),
                                  (ORIGIN + '/preview/work/sunvolt/', '/#contact'), (detail, '/'),
                                  (detail, '/#contact-more'), (detail, '/about/#contact')]:
             with self.subTest(ref=ref, destination=destination):
@@ -203,11 +285,12 @@ class Analytics(unittest.TestCase):
             self.dynamic_link('mailto:PRIVATE' + suffix)
             self.expect('contact_intent', method='email')
 
-    def dynamic_link(self, href):
-        self.page.evaluate('''href => {
+    def dynamic_link(self, href, hreflang=None):
+        self.page.evaluate('''([href, lang]) => {
           const a=document.createElement('a'); a.href=href; a.innerHTML='<span>PRIVATE</span>';
+          if (lang) a.hreflang=lang;
           document.body.append(a); a.onclick=e=>e.stopPropagation(); a.firstChild.click(); a.remove();
-        }''', href)
+        }''', [href, hreflang])
 
     def test_ga_failure(self):
         for mobile in (False, True):

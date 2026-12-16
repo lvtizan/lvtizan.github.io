@@ -1,238 +1,74 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<!-- Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-0VE5EQQE12"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0VE5EQQE12');</script>
-
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-<title>Tarmeer 建材家居平台设计开发案例：目录、展厅与供应商后台 | YOYANT</title>
-<meta name="description" content="Tarmeer 建材家居平台的设计开发过程：面向 UAE 与越南，组织公司和建材目录、企业展厅、供应商入驻后台及询盘管理，展示前后台如何形成业务闭环。">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Tarmeer 建材家居平台设计开发案例：目录、展厅与供应商后台 | YOYANT">
-<meta property="og:image" content="https://yoyant.com/uploads/webp/tarmeer-home.webp">
+<meta name="author" content="YOYANT">
+<title>Tarmeer 建材家居平台与供应商后台设计开发 | YOYANT</title>
+<meta name="description" content="业主按城市筛选公司，在数字展厅查看项目并发起询盘。Tarmeer 案例展示建材家居平台的前台目录如何与供应商的展厅管理后台衔接。">
 <link rel="canonical" href="https://yoyant.com/work/tarmeer/">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","@id":"https://yoyant.com/work/tarmeer/#work","name":"Tarmeer 建材家居平台设计开发案例：目录、展厅与供应商后台","headline":"Tarmeer 建材家居平台设计开发案例：目录、展厅与供应商后台","description":"Tarmeer 建材家居平台的设计开发过程：面向 UAE 与越南，组织公司和建材目录、企业展厅、供应商入驻后台及询盘管理，展示前后台如何形成业务闭环。","url":"https://yoyant.com/work/tarmeer/","image":"https://yoyant.com/uploads/webp/tarmeer-home.webp","dateCreated":"2026","inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://yoyant.com/"},{"@type":"ListItem","position":2,"name":"精选案例","item":"https://yoyant.com/#cases"},{"@type":"ListItem","position":3,"name":"Tarmeer","item":"https://yoyant.com/work/tarmeer/"}]}]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://api.fontshare.com">
-<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root{--bg:#08080C;--bg-2:#0F1017;--surface:#14151E;--surface-2:#1B1D28;--ink:#F6F7FB;--ink-2:#B7BAC6;--muted:#787C8B;--line:rgba(255,255,255,.09);--line-2:rgba(255,255,255,.17);--accent:#4361FF;--accent-2:#7DA0FF;--disp:'Clash Display','PingFang SC','Microsoft YaHei','Hiragino Sans GB','Source Han Sans SC',sans-serif;--sans:'Satoshi','PingFang SC','Microsoft YaHei','Hiragino Sans GB','Source Han Sans SC',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--wrap:1160px}
-  html[data-theme="light"]{--bg:#F8F9FB;--bg-2:#F1F3F8;--surface:#FFFFFF;--surface-2:#F5F7FC;--ink:#0A0D18;--ink-2:#474D5E;--muted:#7A8092;--line:rgba(11,14,23,.10);--line-2:rgba(11,14,23,.17);--accent:#3B54F0;--accent-2:#2A40D6}
-  *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}
-  ::selection{background:var(--accent);color:#fff}a{color:inherit;text-decoration:none}
-  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(20px,5vw,56px)}
-  .kick{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-2)}
-  .kick::before{content:"";width:24px;height:1px;background:var(--accent)}
-  h1,h2,h3{font-family:var(--disp);font-weight:600;letter-spacing:-.02em;line-height:1.15}
-  nav.top{position:sticky;top:0;z-index:100;background:rgba(8,8,12,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-  html[data-theme="light"] nav.top{background:rgba(248,249,251,.78)}
-  .nav-in{display:flex;align-items:center;justify-content:space-between;height:70px;max-width:var(--wrap);margin:0 auto;padding:0 clamp(20px,5vw,56px)}
-  .brand{display:flex;flex-direction:column;align-items:flex-start;gap:2px;justify-content:center}.brand-main{display:flex;align-items:baseline;gap:8px}.brand .wm{font-family:var(--disp);font-weight:700;font-size:22px}.brand .cn{font-size:12px;color:var(--muted);letter-spacing:.14em}.brand .dot{color:var(--accent)}.brand-desc{font-family:var(--mono,ui-monospace,monospace);font-size:9px;letter-spacing:.06em;color:var(--muted,#787C8B);opacity:.82;line-height:1;white-space:nowrap}@media(max-width:560px){.brand-desc{display:none}}.brand .cn{font-size:12px;color:var(--muted);letter-spacing:.14em}.brand .dot{color:var(--accent)}
-  .nav-links{display:flex;gap:26px}.nav-links a{font-size:14px;color:var(--ink-2)}.nav-links a:hover{color:var(--ink)}
-  .nav-right{display:flex;align-items:center;gap:18px}
-  .theme-tg{background:transparent;border:1px solid var(--line-2);color:var(--ink);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:14px;display:grid;place-items:center}
-  .btn{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;padding:11px 20px;border-radius:40px;background:var(--accent);color:#fff;transition:.25s;cursor:pointer;border:1px solid transparent}.btn:hover{background:#5674ff}
-  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-2)}.btn.ghost:hover{border-color:var(--ink)}
-  @media(max-width:820px){.nav-links{display:none}}
-  header.hero{padding:clamp(56px,8vw,100px) 0 clamp(24px,3vw,36px)}
-  .crumb{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--muted);margin-bottom:24px}.crumb a:hover{color:var(--accent-2)}
-  header.hero h1{font-size:clamp(34px,5.4vw,62px);margin:16px 0 16px}
-  header.hero .sub{color:var(--ink-2);font-size:clamp(16px,1.7vw,20px);max-width:680px}
-  .hactions{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
-  .meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;border-top:1px solid var(--line);padding-top:22px}
-  .meta .n{font-family:var(--disp);font-weight:600;font-size:15px}.meta .l{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}
-  .hero-shot{margin:clamp(24px,3vw,40px) 0 0}
-  .hero-shot img{width:100%;display:block;border:1px solid var(--line);border-radius:16px}
-  section{padding:clamp(40px,5vw,72px) 0}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px)}@media(max-width:760px){.grid2{grid-template-columns:1fr;gap:24px}}
-  .ov{font-size:clamp(16px,1.6vw,19px);color:var(--ink-2)}
-  .chips{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 26px}.chips span{font-family:var(--mono);font-size:11.5px;padding:7px 13px;border:1px solid var(--line-2);border-radius:20px;color:var(--ink-2)}
-  .contrib{list-style:none}.contrib li{display:flex;gap:14px;padding:13px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink-2)}.contrib li .cn{font-family:var(--mono);color:var(--accent-2);flex:none}
-  .sec-head{margin-bottom:clamp(26px,3vw,40px)}.sec-head h2{font-size:clamp(26px,3.4vw,40px);margin-top:14px}.sec-head p{color:var(--muted);font-size:14px;margin-top:12px;max-width:560px}
-  .grp{display:flex;align-items:center;gap:12px;margin:clamp(28px,3vw,40px) 0 18px}.grp .d{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}.grp .t{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}.grp .ln{flex:1;height:1px;background:var(--line)}
-  .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(300px,44vw,520px),1fr));gap:clamp(14px,1.6vw,20px)}
-  figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);align-self:start}
-  figure img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;object-position:top}
-  figcaption{font-family:var(--mono);font-size:11px;color:var(--muted);padding:12px 14px;border-top:1px solid var(--line)}
-  .backcta{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0;text-align:center}.backcta h2{font-size:clamp(24px,3vw,38px);margin-bottom:24px}.backcta .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-  footer{background:var(--bg-2);border-top:1px solid var(--line);color:var(--muted);padding:40px 0;margin-top:10px}
-  .foot-in{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}.foot-in .wm{font-family:var(--disp);font-weight:700;font-size:17px;color:var(--ink);text-transform:none}
-
-  /* related cases */
-  .rel{padding:clamp(50px,6vw,84px) 0 clamp(20px,3vw,40px)}
-  .rel .kick{margin-bottom:12px}
-  .rel h2{font-size:clamp(23px,2.8vw,34px);margin-bottom:24px}
-  .rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.6vw,22px)}
-  .relc{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--surface);transition:.3s;display:block}
-  .relc:hover{transform:translateY(-4px);border-color:var(--line-2)}
-  .relc img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block}
-  .relc .b{padding:14px 16px}
-  .relc .t{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-2)}
-  .relc h3{font-size:15.5px;margin-top:7px;line-height:1.35;font-weight:600}
-  @media(max-width:760px){.rel-grid{grid-template-columns:1fr}}
-  .system-story{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .system-story .sec-head p{max-width:760px}
-  .story-row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(24px,4vw,50px) 0;border-top:1px solid var(--line)}
-  .story-row>div{max-width:490px}.story-no{font-family:var(--mono);font-size:11px;color:var(--accent-2);letter-spacing:.08em}
-  .story-row h3{font-size:clamp(21px,2.6vw,31px);margin:14px 0;line-height:1.28}
-  .story-row p,.story-note p{color:var(--ink-2);font-size:15px;line-height:1.8}
-  .story-row a{display:block;min-width:0;border:1px solid var(--line);overflow:hidden;background:var(--surface)}
-  .story-row img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;object-position:top}
-  .story-note{display:grid;grid-template-columns:minmax(180px,.45fr) 1fr;gap:clamp(20px,4vw,60px);padding:30px 0;border-top:1px solid var(--line)}
-  .story-note strong{font-size:18px}.story-note p{margin:0}
-  .engineering-notes{border-top:1px solid var(--line)}
-  .engineering-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
-  .engineering-list>div{border-top:1px solid var(--line-2);padding-top:20px}
-  .engineering-list h3{font-size:19px;margin:0 0 12px}.engineering-list p{font-size:14px;color:var(--ink-2);line-height:1.75}
-  @media(max-width:760px){.engineering-list{grid-template-columns:1fr}}
-  @media(max-width:760px){.story-row,.story-note{grid-template-columns:1fr}.story-row{gap:20px}.story-row img{max-height:340px}}
-</style>
 <link rel="alternate" hreflang="zh-CN" href="https://yoyant.com/work/tarmeer/">
 <link rel="alternate" hreflang="en" href="https://yoyant.com/en/work/tarmeer/">
 <link rel="alternate" hreflang="x-default" href="https://yoyant.com/en/work/tarmeer/">
-<meta property="og:description" content="Tarmeer 建材家居平台的设计开发过程：面向 UAE 与越南，组织公司和建材目录、企业展厅、供应商入驻后台及询盘管理，展示前后台如何形成业务闭环。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tarmeer 建材家居平台与供应商后台设计开发 | YOYANT">
+<meta property="og:description" content="业主按城市筛选公司，在数字展厅查看项目并发起询盘。Tarmeer 案例展示建材家居平台的前台目录如何与供应商的展厅管理后台衔接。">
+<meta property="og:image" content="https://yoyant.com/uploads/webp/c-tarmeer-lg.webp">
 <meta property="og:url" content="https://yoyant.com/work/tarmeer/">
-<meta property="og:site_name" content="YOYANT 远洋软件">
+<meta property="og:site_name" content="YOYANT">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Tarmeer 建材家居平台设计开发案例：目录、展厅与供应商后台 | YOYANT">
-<meta name="twitter:description" content="Tarmeer 建材家居平台的设计开发过程：面向 UAE 与越南，组织公司和建材目录、企业展厅、供应商入驻后台及询盘管理，展示前后台如何形成业务闭环。">
-<meta name="twitter:image" content="https://yoyant.com/uploads/webp/tarmeer-home.webp">
+<meta name="twitter:title" content="Tarmeer 建材家居平台与供应商后台设计开发 | YOYANT">
+<meta name="twitter:description" content="业主按城市筛选公司，在数字展厅查看项目并发起询盘。Tarmeer 案例展示建材家居平台的前台目录如何与供应商的展厅管理后台衔接。">
+<meta name="twitter:image" content="https://yoyant.com/uploads/webp/c-tarmeer-lg.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","@id":"https://yoyant.com/work/tarmeer/#work","name":"Tarmeer 建材家居平台与供应商后台设计开发","headline":"Tarmeer 建材家居平台与供应商后台设计开发","description":"业主按城市筛选公司，在数字展厅查看项目并发起询盘。Tarmeer 案例展示建材家居平台的前台目录如何与供应商的展厅管理后台衔接。","url":"https://yoyant.com/work/tarmeer/","image":"https://yoyant.com/uploads/webp/c-tarmeer-lg.webp","inLanguage":"zh-CN","creator":{"@type":"Organization","name":"YOYANT","url":"https://yoyant.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://yoyant.com/"},{"@type":"ListItem","position":2,"name":"精选项目","item":"https://yoyant.com/#cases"},{"@type":"ListItem","position":3,"name":"Tarmeer 建材家居平台与供应商后台设计开发","item":"https://yoyant.com/work/tarmeer/"}]}]}</script>
+<link rel="stylesheet" href="/assets/preview-commerce-cases.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0VE5EQQE12"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0VE5EQQE12');</script>
 <script src="/assets/analytics-events.js" defer></script>
 </head>
 <body>
-<nav class="top"><div class="nav-in">
-  <a class="brand" href="/" data-brand-nav aria-label="YOYANT 远洋软件"><span class="brand-main"><span class="wm">YOYANT<span class="dot">.</span></span><span class="cn">远洋软件</span></span><span class="brand-desc">软件定制开发 · App · 小程序 · 商家后台</span></a>
-  <div class="nav-links"><a href="/services/web/">网站服务</a><a href="/services/software/">软件服务</a><a href="/#cases">案例</a><a href="/about/">关于</a><a href="/resources/">洞察</a></div>
-  <div class="nav-right"><button class="theme-tg" id="themeTg" aria-label="切换深色 / 浅色">☾</button><a class="btn" href="/#contact">获取诊断 →</a></div>
-</div></nav>
-
-<header class="hero"><div class="wrap">
-  <div class="crumb"><a href="/">首页</a> / <a href="/#cases">精选案例</a> / Tarmeer</div>
-  <div class="kick">Vertical Platform · 全栈设计与开发</div>
-  <h1>Tarmeer — 多国家建材家居平台</h1>
-  <p class="sub">连接业主与室内设计、施工、建材公司的垂直平台，覆盖 UAE 与越南、多语言。从"找公司 / 找专家"、建材库与选材中心，到公司主页、入驻与洞察内容，一体化落地。</p>
-  <div class="hactions">
-    <a class="btn" href="https://tarmeer.com" target="_blank" rel="noopener noreferrer">访问在线网站 tarmeer.com ↗</a>
-    <a class="btn ghost" href="#showcase">查看界面 ↓</a>
-  </div>
-  <div class="meta">
-    <div><div class="n">产品设计 · 全栈开发</div><div class="l">Role</div></div>
-    <div><div class="n">2 国 · 3 语言</div><div class="l">Markets</div></div>
-    <div><div class="n">垂直平台 · Web</div><div class="l">Type</div></div>
-  </div>
-  <div class="hero-shot"><img src="../../uploads/webp/tsh-home-full.webp" alt="Tarmeer 平台首页" loading="eager"></div>
-</div></header>
-
-<section><div class="wrap grid2">
-  <div>
-    <div class="kick" style="margin-bottom:18px">项目概述 · Overview</div>
-    <p class="ov">Tarmeer 是一个把"业主找公司、公司找客户、双方选建材"三件事装进一个平台的室内设计与建材垂直站。面向 UAE 与越南、多语言多国家架构：业主可按城市与类型筛选公司、浏览真实作品集并直接询盘；供应商 / 装修公司可注册入驻，用自助后台一步步搭起自己的展厅（公司资料、营业执照、产品目录、项目案例），并在同一后台管理收到的询盘（内置询盘 CRM、中英双语）。前台匹配 + 后台自助 + 询盘转化，构成完整的行业闭环。</p>
-  </div>
-  <div>
-    <div class="chips"><span>找公司 / 找专家</span><span>公司展厅</span><span>供应商后台</span><span>询盘 CRM</span><span>多语言多国家</span><span>建材 / 选材</span></div>
-    <div class="kick" style="margin-bottom:6px">我们的工作 · Contribution</div>
-    <ul class="contrib">
-      <li><span class="cn">01</span>产品设计与信息架构</li>
-      <li><span class="cn">02</span>界面视觉与设计系统</li>
-      <li><span class="cn">03</span>多语言 / 多国家架构与 SEO</li>
-      <li><span class="cn">04</span>全栈开发与上线落地</li>
-    </ul>
-  </div>
-</div></section>
-
-<section class="system-story"><div class="wrap">
-  <div class="sec-head"><div class="kick">Product & engineering · 设计与开发</div><h2>一个平台，三条相互连接的流程</h2><p>Tarmeer 的难点是让不同角色在同一套产品中完成各自的工作：业主寻找合作方，商家建立可信展厅，平台持续管理内容与线索。</p></div>
-  <div class="story-row"><div><span class="story-no">01 / DISCOVERY</span><h3>让业主从需求找到合适的公司和材料</h3><p>入口按公司、专家与建材分开，目录再按城市和业务类型筛选。列表负责比较，详情页负责解释能力、展示项目和引导询盘，减少用户在海量内容里来回翻找。</p></div><a href="#showcase"><img src="../../uploads/webp/tarmeer-companies.webp" alt="Tarmeer 按城市和类型筛选设计公司的目录界面" loading="lazy"></a></div>
-  <div class="story-row"><div><span class="story-no">02 / SHOWROOM</span><h3>企业展厅把作品、产品和联系方式放在一起</h3><p>设计公司与建材供应商需要展示不同内容，但访客关心的都是资质、过往项目与提供什么。展厅将公司介绍、项目案例和产品内容组织在同一阅读路径，再把咨询动作放在决策节点。</p></div><a href="#showcase"><img src="../../uploads/webp/tarmeer-company-profile.webp" alt="Tarmeer 家居企业展厅中的作品和联系入口" loading="lazy"></a></div>
-  <div class="story-row"><div><span class="story-no">03 / OPERATIONS</span><h3>自助后台承接入驻、内容维护和询盘</h3><p>商家按步骤完善资料与展厅内容，后台集中管理产品、项目与收到的询盘。前台展示和后台录入使用同一套内容结构，平台才能在商家数量增加后继续运营。</p></div><a href="#showcase"><img src="../../uploads/webp/tarmeer-admin-saas.webp" alt="Tarmeer 供应商后台与内容管理界面" loading="lazy"></a></div>
-  <div class="story-note"><strong>跨市场的信息架构</strong><p>UAE 与越南市场的城市、公司与内容不能简单复制成翻译页。设计时先区分市场与目录，再规划语言和页面路径，使用户进入对应地区时看到可用的本地内容。</p></div>
-</div></section>
-
-<section class="engineering-notes"><div class="wrap">
-  <div class="sec-head"><div class="kick">Architecture decisions · 工程取舍</div><h2>让多角色平台可以继续扩展</h2><p>设计界面前，先定义市场、内容和线索的边界。否则新增城市、商家与语言时，前台和后台都要重复改造。</p></div>
-  <div class="engineering-list">
-    <div><h3>市场与语言分层</h3><p>国家决定城市、公司及内容的归属；语言决定同一业务信息如何呈现。两者分开建模，避免把“切换语言”误当作“切换市场”。</p></div>
-    <div><h3>统一的展厅内容结构</h3><p>商家在后台维护公司资料、项目与产品，前台目录和企业展厅读取同一组业务内容。字段和展示关系先统一，降低重复录入与信息不一致。</p></div>
-    <div><h3>询盘可追踪</h3><p>访客从目录或展厅发起联系时，保留关联的公司与页面上下文，后台按商家归集线索，使运营人员能知道需求来自哪里、该交给谁处理。</p></div>
-  </div>
-</div></section>
-
-<section id="showcase"><div class="wrap">
-  <div class="sec-head"><div class="kick">Screens · 界面展示</div><h2>平台界面</h2><p>真实高清截图，点任意一张可全屏查看细节。</p></div>
-
-  <div class="grp"><span class="d"></span><span class="t">门户 · 匹配与入驻</span><span class="ln"></span></div>
-  <div class="gal">
-    <figure><img loading="lazy" src="../../uploads/webp/tsh-home.webp" data-full="../../uploads/webp/tsh-home-full.webp" alt="Tarmeer 平台首页"><figcaption>平台首页 · 找公司 / 找专家 / 建材入口</figcaption></figure>
-    <figure><img loading="lazy" src="../../uploads/webp/tsh-companies.webp" data-full="../../uploads/webp/tsh-companies-full.webp" alt="Tarmeer 公司目录"><figcaption>公司目录 · 按城市 / 类型筛选匹配</figcaption></figure>
-    <figure><img loading="lazy" src="../../uploads/webp/tsh-auth.webp" data-full="../../uploads/webp/tsh-auth-full.webp" alt="Tarmeer 登录注册"><figcaption>登录 / 注册入驻</figcaption></figure>
-  </div>
-
-  <div class="grp"><span class="d"></span><span class="t">公司展厅 · 前台作品集与询盘</span><span class="ln"></span></div>
-  <div class="gal">
-    <figure><img loading="lazy" src="../../uploads/webp/tsh-fatin.webp" data-full="../../uploads/webp/tsh-fatin-full.webp" alt="Tarmeer 公司展厅主页 Fatin Home Furniture"><figcaption>公司展厅 · 作品集 + 在线询盘表单</figcaption></figure>
-    <figure><img loading="lazy" src="../../uploads/webp/tsh-4space.webp" data-full="../../uploads/webp/tsh-4space-full.webp" alt="Tarmeer 公司展厅主页 4Space Design"><figcaption>公司展厅 · 品牌介绍 + 服务与项目</figcaption></figure>
-  </div>
-
-  <div class="grp"><span class="d"></span><span class="t">供应商后台 · 展厅自助管理</span><span class="ln"></span></div>
-  <div class="gal">
-    <figure><img loading="lazy" src="../../uploads/webp/tsh-dashboard.webp" data-full="../../uploads/webp/tsh-dashboard-full.webp" alt="Tarmeer 公司后台管理仪表盘"><figcaption>公司后台 · 5 步引导上线 · 询盘 CRM · 中英双语</figcaption></figure>
-  </div>
-</div></section>
-
-<section class="rel"><div class="wrap">
-  <div class="kick">More cases · 相关案例</div>
-  <h2>继续看其他案例</h2>
-  <div class="rel-grid">
-    <a class="relc" href="/work/epaifa/" aria-label="查看 Epaifa Mall — B2B 跨境供应链商城 App 案例详情">
-      <img loading="lazy" src="../../uploads/webp/epaifa-cover.webp" alt="Epaifa Mall B2B 跨境供应链商城 App 界面群像">
-      <div class="b"><div class="t">软件 · B2B SaaS App</div><h3>Epaifa Mall — B2B 跨境供应链商城 App</h3></div>
-    </a>
-    <a class="relc" href="/work/kst-oilfield/" aria-label="查看 KST Power — 石油钻采与动力装备 B2B 双语外贸站 案例详情">
-      <img loading="lazy" src="../../uploads/webp/kst-home.webp" alt="KST Power 石油装备中英俄三语外贸展示站">
-      <div class="b"><div class="t">网站 · B2B 外贸展示站</div><h3>KST Power — 石油钻采与动力装备外贸站</h3></div>
-    </a>
-    <a class="relc" href="/work/sunvolt/" aria-label="查看 SUNVOLT 晟阳能源 — 光伏储能外贸官网 案例详情">
-      <img loading="lazy" src="../../uploads/webp/sv-hero.webp" alt="SUNVOLT 晟阳能源 光伏储能外贸官网">
-      <div class="b"><div class="t">网站 · 新能源外贸官网</div><h3>SUNVOLT 晟阳能源 — 光伏储能出海官网</h3></div>
-    </a>
-  </div>
-</div></section>
-
-<div class="backcta"><div class="wrap">
-  <h2>想做平台 / 独立站？</h2>
-  <div class="row">
-    <a class="btn" href="https://tarmeer.com" target="_blank" rel="noopener noreferrer">访问在线网站 ↗</a>
-    <a class="btn ghost" href="/#contact">聊聊你的项目 →</a>
-    <a class="btn ghost" href="/#cases">← 返回全部案例</a>
-  </div>
-</div></div>
-
-<footer><div class="wrap foot-in">
-  <span class="wm" data-brand-foot><span class="fwm">YOYANT<span style="color:var(--accent)">.</span> 远洋软件</span><span class="fdesc">软件定制开发 · App · 小程序 · 商家后台</span></span>
-  <span>Tarmeer · 全栈设计与开发案例 · © 2026</span>
-  <span><a href="/" style="color:var(--muted)">← 返回首页</a></span>
-</div></footer>
-
+<header><a class="brand" href="/">YOYANT<b>.</b></a><a href="/en/work/tarmeer/" hreflang="en">English</a></header>
+<main><div class="hero"><div><div class="eyebrow">建材与室内设计 · 产品设计与全栈开发</div><h1>Tarmeer</h1><p>业主按城市找公司，在展厅里看项目、发询盘。供应商从后台维护同一份展厅资料，并跟进访客的需求。</p><div class="meta">阿联酋与越南 · 两个市场，三种语言</div><a href="https://tarmeer.com">访问 Tarmeer 在线网站 ↗</a></div><figure><a href="/uploads/webp/tarmeer-hero-showcase.webp"><img src="/uploads/webp/tarmeer-hero-showcase.webp" alt="Tarmeer 门户中的公司、专家与建材入口"></a><figcaption>Tarmeer 门户中的公司、专家与建材入口</figcaption></figure></div>
+<nav aria-label="本页看点"><a href="#market">地区与目录</a><a href="#showcase">企业展厅</a><a href="#supplier">供应商后台</a></nav>
+<section id="market"><h2>业主先选地区，再找服务</h2><p>国家决定目录里有哪些城市、公司和内容。语言决定这份信息如何显示。进入对应市场后，业主可按城市和业务类型筛选。</p><div class="grid wide"><figure><a href="/uploads/webp/tsh-home-full.webp"><img src="/uploads/webp/tsh-home.webp" loading="lazy" alt="门户分开呈现找公司、找专家与建材入口"></a><figcaption>门户分开呈现找公司、找专家与建材入口</figcaption></figure>
+<figure><a href="/uploads/webp/tsh-companies-full.webp"><img src="/uploads/webp/tsh-companies.webp" loading="lazy" alt="目录把筛选条件放在公司列表旁"></a><figcaption>目录把筛选条件放在公司列表旁</figcaption></figure></div></section>
+<section id="showcase"><h2>看过作品，再向这家公司询价</h2><p>家居供应商 Fatin Home 和设计公司 4SPACE 共用展厅结构，却有不同的展示重点。询盘与当前公司关联，商家收到需求时能找到对应的展厅。</p><div class="grid wide"><figure><a href="/uploads/webp/tsh-fatin-full.webp"><img src="/uploads/webp/tsh-fatin.webp" loading="lazy" alt="Fatin Home 的家居作品与询盘表单"></a><figcaption>Fatin Home 的家居作品与询盘表单</figcaption></figure>
+<figure><a href="/uploads/webp/tsh-4space-full.webp"><img src="/uploads/webp/tsh-4space.webp" loading="lazy" alt="4SPACE 用项目图片介绍设计服务"></a><figcaption>4SPACE 用项目图片介绍设计服务</figcaption></figure></div></section>
+<section id="supplier"><h2>谁来维护展厅、跟进询盘？</h2><p>供应商注册后，通过五步引导补齐公司资料、资质、产品和项目。目录和展厅读取这些内容；中英双语商家后台集中管理收到的询盘。</p><div class="grid wide"><figure><a href="/uploads/webp/tsh-auth-full.webp"><img src="/uploads/webp/tsh-auth.webp" loading="lazy" alt="供应商注册与登录入口"></a><figcaption>供应商注册与登录入口</figcaption></figure>
+<figure><a href="/uploads/webp/tsh-dashboard-full.webp"><img src="/uploads/webp/tsh-dashboard.webp" loading="lazy" alt="商家工作台列出展厅上线准备事项"></a><figcaption>商家工作台列出展厅上线准备事项</figcaption></figure></div></section>
+<section><h2>讨论类似项目</h2><p>正在规划行业平台？可以从一个城市、一家供应商和一条询盘开始，确定目录字段、展厅内容和跟进责任。</p><div class="actions"><a href="/#contact">联系远洋软件 →</a><a href="/work/tarmeer/">查看原案例</a><a href="/work/epaifa/">相关案例 · Epaifa Mall</a></div></section></main><footer><a href="/">← 返回首页</a></footer>
+<dialog aria-label="界面大图"><header><button class="prev" aria-label="上一张">‹</button><span aria-live="polite"></span><button class="next" aria-label="下一张">›</button><button class="close" aria-label="关闭">×</button></header><div class="viewer"><img alt=""></div></dialog>
 <script>
-  const root=document.documentElement,tg=document.getElementById('themeTg');
-  const setTheme=t=>{root.setAttribute('data-theme',t);tg.textContent=t==='light'?'☀':'☾';try{localStorage.setItem('yoyant-theme',t)}catch(e){}};
-  setTheme((()=>{try{return localStorage.getItem('yoyant-theme')}catch(e){return null}})()||'dark');
-  tg.addEventListener('click',()=>setTheme(root.getAttribute('data-theme')==='light'?'dark':'light'));
+const pictures = Array.from(document.querySelectorAll('figure a'));
+const dialog = document.querySelector('dialog');
+const large = dialog.querySelector('img');
+let current = 0;
+function show(index) {
+  current = (index + pictures.length) % pictures.length;
+  const link = pictures[current];
+  large.src = link.href;
+  large.alt = link.querySelector('img').alt;
+  large.classList.toggle('tall', link.closest('.wide') !== null);
+  dialog.querySelector('span').textContent = large.alt;
+  dialog.querySelector('.viewer').scrollTop = 0;
+}
+pictures.forEach((link, index) => link.addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  show(index);
+  dialog.showModal();
+}));
+dialog.querySelector('.close').onclick = () => dialog.close();
+dialog.querySelector('.prev').onclick = () => show(current - 1);
+dialog.querySelector('.next').onclick = () => show(current + 1);
+dialog.addEventListener('keydown', event => {
+  if (event.key === 'ArrowRight') show(current + 1);
+  if (event.key === 'ArrowLeft') show(current - 1);
+});
 </script>
-<script src="../../assets/lightbox.js" defer></script>
-<script src="../../assets/consult-widget.js?v=20260916-wa" defer></script>
-<script src="../../assets/nav-menu.js" defer></script>
-<script src="../../assets/brand-logo.js" defer></script>
-<script src="/assets/language-switch.js" defer></script>
-</body>
-</html>
+<script defer src="/assets/consult-widget.js?v=20260916-wa"></script>
+</body></html>

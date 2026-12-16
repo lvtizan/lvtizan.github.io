@@ -30,11 +30,18 @@ class PageParser(HTMLParser):
         self.canonicals: list[str] = []
         self.hreflang: dict[str, str] = {}
         self.hrefs: list[str] = []
+        self.featured_cards: list[str] = []
+        self._stage_depth = 0
         self.jsonld: list[str] = []
         self._json_buffer: list[str] | None = None
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = {k.lower(): v or "" for k, v in attrs}
+        classes = values.get("class", "").split()
+        if tag == "div" and (self._stage_depth or "projects-stage" in classes):
+            self._stage_depth += 1
+        if tag == "a" and self._stage_depth and "project-card" in classes:
+            self.featured_cards.append(values.get("href", ""))
         if tag == "html":
             self.html_lang = values.get("lang", "")
         elif tag == "title":
@@ -56,6 +63,8 @@ class PageParser(HTMLParser):
             self._json_buffer = []
 
     def handle_endtag(self, tag: str) -> None:
+        if tag == "div" and self._stage_depth:
+            self._stage_depth -= 1
         if tag == "title":
             self._in_title = False
         elif tag == "script" and self._json_buffer is not None:
@@ -184,6 +193,35 @@ def main() -> int:
     for value, count in canonical_counts.items():
         if value and count > 1:
             failures.append(f"duplicate canonical ({count} pages): {value}")
+
+    featured = ("ots", "epaifa", "veinscope", "avatar", "tarmeer", "kst-oilfield", "nanhai")
+    redirects = {}
+    for line in (ROOT / "_redirects").read_text(encoding="utf-8").splitlines():
+        fields = line.split()
+        if fields and not fields[0].startswith("#"):
+            redirects.setdefault(fields[0], fields[1:])
+
+    for prefix in ("/", "/en/"):
+        home = parsed.get(ROOT / prefix.lstrip("/") / "index.html")
+        expected = Counter(f"{prefix}work/{slug}/" for slug in featured)
+        cards = Counter(home.featured_cards if home else [])
+        if cards != expected:
+            failures.append(f"{prefix}: featured .project-card missing={list((expected-cards).elements())}, unexpected={list((cards-expected).elements())}")
+        for slug in featured:
+            target = f"{prefix}work/{slug}/"
+            old = f"{prefix}preview/work/{slug}/"
+            if redirects.get(old) != [target, "301"]:
+                failures.append(f"_redirects: expected {old} {target} 301")
+            # The global indexable-page checks cover canonical, sitemap and JSON-LD syntax.
+            page = indexable.get(ROOT / target.lstrip("/") / "index.html")
+            if page is None:
+                failures.append(f"{target}: featured page missing or noindex")
+                continue
+            if not page.jsonld:
+                failures.append(f"{target}: missing JSON-LD")
+            for lang, root in (("zh-CN", "/"), ("en", "/en/")):
+                if page.hreflang.get(lang) != f"{BASE}{root}work/{slug}/":
+                    failures.append(f"{target}: incorrect or missing hreflang {lang}")
 
     roots = {ROOT / "index.html", ROOT / "en/index.html"}
     for path in indexable:

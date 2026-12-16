@@ -8,9 +8,9 @@
   var featured = ['ots', 'epaifa', 'veinscope', 'avatar', 'tarmeer', 'kst-oilfield', 'nanhai'];
   var cases = featured.concat(['aveline', 'cadence', 'goldenfields', 'preciform', 'reson', 'sunvolt', 'vitalink', 'yunshang']);
 
-  function featuredId(path) {
-    return featured.find(function (slug) {
-      return path === '/preview/work/' + slug + '/';
+  function caseId(path, allowed) {
+    return allowed.find(function (slug) {
+      return path === '/work/' + slug + '/';
     });
   }
 
@@ -53,7 +53,9 @@
     if (link.protocol === 'https:' && link.host === 'wa.me') return intent('whatsapp');
     if (link.origin !== location.origin) return;
 
-    if (link.matches('.language-switch, .yoyant-language-switch') && link.pathname.startsWith('/en/')) {
+    var englishDetail = link.hreflang === 'en' && link.pathname === '/en' + location.pathname &&
+      caseId(location.pathname, featured);
+    if (englishDetail || (link.matches('.language-switch, .yoyant-language-switch') && link.pathname.startsWith('/en/'))) {
       return track('language_switch', { destination: 'en' });
     }
     // Demo sites also have local #contact sections and links back to their own home.
@@ -63,9 +65,7 @@
       }
       return;
     }
-    var id = featuredId(link.pathname) || cases.find(function (slug) {
-      return link.pathname === '/work/' + slug + '/';
-    });
+    var id = caseId(link.pathname, cases);
     if (id && !location.pathname.startsWith('/work/' + id + '/')) {
       track('select_content', { content_type: 'case_study', item_id: id });
     }
@@ -85,6 +85,6 @@
   if (!navigation || navigation.type !== 'navigate') return;
   var source = new URL(document.referrer);
   if (source.origin !== location.origin) return;
-  var returnedId = featuredId(source.pathname);
+  var returnedId = caseId(source.pathname, featured);
   if (returnedId) track('case_contact_return', { item_id: returnedId });
 })();
