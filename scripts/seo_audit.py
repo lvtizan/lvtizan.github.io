@@ -106,6 +106,13 @@ def main() -> int:
     indexable: dict[Path, PageParser] = {}
     failures: list[str] = []
     warnings: list[str] = []
+    # The site publishes the repository root, including unlinked files and noindex pages.
+    # Check the deployment set, not local copies excluded by .gitignore.
+    import subprocess
+    tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode("utf-8").split("\0")
+    for rel in tracked:
+        if re.search(r"报价|報價|quote|quotation", rel, re.IGNORECASE):
+            failures.append("Quotation file in the public website. Move it outside the deployment tree.")
     for path in sorted(ROOT.rglob("index.html")):
         rel = path.relative_to(ROOT).as_posix()
         if ".git" in path.parts or rel in SKIP or any(part.startswith(".") for part in path.relative_to(ROOT).parts):
