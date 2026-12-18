@@ -216,9 +216,10 @@ class Analytics(unittest.TestCase):
         for prefix, lang in [('', 'zh-CN'), ('/en', 'en')]:
             for slug in FEATURED:
                 with self.subTest(lang=lang, slug=slug):
-                    self.visit(f'{prefix}/preview/work/{slug}/')
-                    preview = ' '.join(page.locator('main').text_content().split())
-                    self.assertTrue(preview)
+                    if slug != 'veinscope':
+                        self.visit(f'{prefix}/preview/work/{slug}/')
+                        preview = ' '.join(page.locator('main').text_content().split())
+                        self.assertTrue(preview)
                     self.visit(f'{prefix}/work/{slug}/')
                     self.assertEqual(page.locator('html').get_attribute('lang'), lang)
                     self.assertEqual(page.locator(f'script[src="https://www.googletagmanager.com/gtag/js?id={ga}"]').count(), 1)
@@ -231,7 +232,94 @@ class Analytics(unittest.TestCase):
                         self.expect('consultation_open', entry='launcher')
                     else:
                         self.assertEqual(self.events(), [])
-                    self.assertEqual(' '.join(page.locator('main').text_content().split()), preview)
+                    if slug == 'veinscope':
+                        self.assertEqual(page.locator('main h1').inner_text(), 'VeinScope')
+                        subtitle = ('工业内窥镜三维测量软件' if lang == 'zh-CN' else
+                                    '3D measurement software for industrial borescopes')
+                        self.assertEqual(page.locator('.hero .subtitle').inner_text(), subtitle)
+                        self.assertIn('Android', page.locator('.hero .intro').inner_text())
+                    else:
+                        self.assertEqual(' '.join(page.locator('main').text_content().split()), preview)
+
+    def open_veinscope_contact(self, prefix):
+        page = self.page
+        dialog = page.locator('dialog.contact')
+        self.assertFalse(dialog.is_visible())
+        page.locator('header [data-contact]').click()
+        dialog.wait_for()
+        link = dialog.locator('a')
+        self.assertEqual(link.get_attribute('href'), prefix + '/#concierge')
+        self.assertIn(link.get_attribute('target'), (None, '', '_self'))
+        link.click()
+        page.wait_for_url(ORIGIN + prefix + '/#concierge')
+        self.assertEqual(page.context.pages, [page])
+
+    def test_veinscope_navigation(self):
+        self.session()
+        page = self.page
+        for prefix, other in [('', '/en'), ('/en', '')]:
+            with self.subTest(prefix=prefix):
+                self.visit(prefix + '/')
+                detail = prefix + '/work/veinscope/'
+                page.evaluate('window.allowNavigation = true')
+                page.locator(f'.project-card[href="{detail}"]').click()
+                page.wait_for_url(ORIGIN + detail)
+                destination = other + '/work/veinscope/'
+                switch = page.locator('a[data-lang]')
+                self.assertEqual(switch.get_attribute('href'), destination)
+                page.evaluate('window.allowNavigation = true')
+                switch.click()
+                page.wait_for_url(ORIGIN + destination)
+                if other == '/en':
+                    page.evaluate('window.allowNavigation = true')
+                    self.open_veinscope_contact(other)
+                    self.assertEqual(self.events(), [])
+
+    def test_veinscope_interactions(self):
+        for prefix in ('', '/en'):
+            with self.subTest(prefix=prefix):
+                self.session()
+                page = self.page
+                requests = []
+                page.on('request', lambda request: requests.append(request))
+                self.visit(prefix + '/work/veinscope/')
+                self.assertEqual(page.locator('#measure .reading').inner_text().split(), ['7.71', 'mm'])
+                self.assertEqual(page.locator('#profile .reading').inner_text().split(), ['3.61', 'mm'])
+                page.locator('[data-toggle="review"][data-n="1"]').click()
+                self.assertEqual(page.locator('#review .reading').inner_text().split(), ['30.57', 'mm'])
+                page.locator('#review .sheet').click()
+                gallery = page.locator('dialog.gallery[open]')
+                gallery.wait_for()
+                self.assertIn('30.57 mm', gallery.locator('p').inner_text())
+                gallery.locator('[data-close]').click()
+                gallery.wait_for(state='hidden')
+
+                video = page.locator('dialog.demofilm video')
+                self.assertFalse(video.evaluate('v => v.src || v.currentSrc || !!v.querySelector("source[src]")'))
+                self.assertFalse(any(urlsplit(req.url).path.lower().endswith('.mp4') for req in requests))
+                with page.expect_request(lambda req: req.resource_type == 'media') as request:
+                    page.locator('[data-play]').click()
+                page.locator('dialog.demofilm[open] video').wait_for()
+                self.assertTrue(urlsplit(request.value.url).path.lower().endswith('.mp4'))
+                self.assertEqual(video.evaluate('v => v.currentSrc'), request.value.url)
+                self.assertFalse(self.errors)
+
+    def test_veinscope_footer(self):
+        for mobile in (True, False):
+            self.session(mobile)
+            page = self.page
+            for prefix in ('', '/en'):
+                with self.subTest(mobile=mobile, prefix=prefix):
+                    self.visit(prefix + '/work/veinscope/')
+                    page.wait_for_selector('#chatLaunch')
+                    page.evaluate('scrollTo(0, document.body.scrollHeight)')
+                    top = page.locator('footer [data-go="hero"]')
+                    self.assertTrue(top.evaluate('''button => {
+                        const r = button.getBoundingClientRect();
+                        return button.contains(document.elementFromPoint(r.x+r.width/2, r.y+r.height/2));
+                    }'''), 'Consultation bar covers the back-to-top button')
+                    top.click()
+                    page.wait_for_function('scrollY < 2')
 
     def test_case_return(self):
         self.session()
@@ -241,10 +329,12 @@ class Analytics(unittest.TestCase):
                 self.visit(f'/work/{slug}/')
                 self.dynamic_link(f'/work/{slug}/#PRIVATE')
                 self.assertEqual(self.events(), [])
-                anchor = '#concierge' if slug == 'veinscope' else '#contact'
                 page.evaluate('window.allowNavigation = true')
-                page.locator(f'a[href="/{anchor}"]').first.click()
-                page.wait_for_url(ORIGIN + '/' + anchor)
+                if slug == 'veinscope':
+                    self.open_veinscope_contact('')
+                else:
+                    page.locator('a[href="/#contact"]').first.click()
+                    page.wait_for_url(ORIGIN + '/#contact')
                 page.add_script_tag(url=SCRIPT)
                 self.expect('case_contact_return', item_id=slug)
         page.reload()
