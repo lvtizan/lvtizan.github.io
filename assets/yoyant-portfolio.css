@@ -460,39 +460,30 @@ body.preview-theatre .portfolio-theatre-tail__next svg { width: 20px; height: 20
     background: var(--feature-bg, #11151c);
     color: inherit;
   }
-  body.preview-theatre #device,
-  body.preview-theatre #market,
-  body.preview-theatre #stock,
-  body.preview-theatre #nanhai,
-  body.preview-theatre #kst { color: var(--portfolio-ink); }
-  body.preview-theatre #device .portfolio-feature__content,
-  body.preview-theatre #market .portfolio-feature__content,
-  body.preview-theatre #stock .portfolio-feature__content,
-  body.preview-theatre #nanhai .portfolio-feature__content,
-  body.preview-theatre #kst .portfolio-feature__content { color: var(--portfolio-ink); }
-  body.preview-theatre #device .portfolio-feature__content .portfolio-kicker,
-  body.preview-theatre #market .portfolio-feature__content .portfolio-kicker,
-  body.preview-theatre #stock .portfolio-feature__content .portfolio-kicker,
-  body.preview-theatre #nanhai .portfolio-feature__content .portfolio-kicker,
-  body.preview-theatre #kst .portfolio-feature__content .portfolio-kicker { color: var(--feature-accent); }
-  body.preview-theatre #device .portfolio-feature__copy,
-  body.preview-theatre #market .portfolio-feature__copy,
-  body.preview-theatre #stock .portfolio-feature__copy,
-  body.preview-theatre #nanhai .portfolio-feature__copy,
-  body.preview-theatre #kst .portfolio-feature__copy { color: #4c5561; }
-  body.preview-theatre #device .portfolio-text-link,
-  body.preview-theatre #market .portfolio-text-link,
-  body.preview-theatre #stock .portfolio-text-link,
-  body.preview-theatre #nanhai .portfolio-text-link,
-  body.preview-theatre #kst .portfolio-text-link { color: var(--feature-accent); }
-  body.preview-theatre #device .portfolio-feature__identity h2,
-  body.preview-theatre #market .portfolio-feature__identity h2,
-  body.preview-theatre #stock .portfolio-feature__identity h2,
-  body.preview-theatre #nanhai .portfolio-feature__identity h2,
-  body.preview-theatre #kst .portfolio-feature__identity h2 {
-    color: var(--portfolio-ink);
+  body.preview-theatre .portfolio-feature,
+  body.preview-theatre .portfolio-feature--reverse {
+    background: #0f151d;
+    color: #fff;
+  }
+  body.preview-theatre .portfolio-feature__content,
+  body.preview-theatre .portfolio-feature--reverse .portfolio-feature__content {
+    background: #0f151d;
+    color: #fff;
+  }
+  body.preview-theatre .portfolio-feature__content .portfolio-kicker,
+  body.preview-theatre .portfolio-feature__role { color: #9db9ff; }
+  body.preview-theatre .portfolio-feature__identity h2 {
+    color: #fff;
     text-shadow: none;
   }
+  body.preview-theatre .portfolio-feature__copy { color: rgba(255,255,255,.88); }
+  body.preview-theatre .portfolio-text-link { color: #b9caff; }
+  body.preview-theatre .portfolio-theatre-tail {
+    background: #0f151d;
+    color: #fff;
+  }
+  body.preview-theatre .portfolio-feature::before { color: rgba(255,255,255,.72); }
+  body.preview-theatre .portfolio-theatre-tail__track a::before { background: rgba(255,255,255,.38); }
   body.preview-theatre #voyant-consult .contact-actions {
     position: relative;
     right: auto;
@@ -559,4 +550,19 @@ body.preview-theatre .portfolio-theatre-tail__next svg { width: 20px; height: 20
   body.preview-theatre .portfolio-theatre-tail__next small { font-size: 9px; }
   body.preview-theatre .portfolio-theatre-tail__next b { font-size: 12px; }
   body.preview-theatre .portfolio-theatre-tail__next svg { width: 18px; height: 18px; }
+  body.preview-theatre .portfolio-feature,
+  body.preview-theatre .portfolio-feature--reverse,
+  body.preview-theatre .portfolio-feature__content,
+  body.preview-theatre .portfolio-feature--reverse .portfolio-feature__content {
+    background: #0f151d;
+    color: #fff;
+  }
+  body.preview-theatre .portfolio-feature__identity h2 { color: #fff; text-shadow: none; }
+  body.preview-theatre .portfolio-feature__content .portfolio-kicker,
+  body.preview-theatre .portfolio-feature__role { color: #9db9ff; }
+  body.preview-theatre .portfolio-feature__copy { color: rgba(255,255,255,.9); }
+  body.preview-theatre .portfolio-text-link { color: #b9caff; }
+  body.preview-theatre .portfolio-theatre-tail { background: #0f151d; color: #fff; }
+  body.preview-theatre .portfolio-feature::before { color: rgba(255,255,255,.72); }
+  body.preview-theatre .portfolio-theatre-tail__track a::before { background: rgba(255,255,255,.38); }
 }
