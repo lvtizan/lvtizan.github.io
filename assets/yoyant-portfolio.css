@@ -408,3 +408,155 @@ body.preview-theatre .portfolio-theatre-tail__next svg { width: 20px; height: 20
   body.preview-theatre .portfolio-theatre-tail__next small { font-size: 9px; }
   body.preview-theatre .portfolio-theatre-tail__next b { font-size: 12px; }
 }
+
+/* Final mobile theatre override: keep each case in a natural vertical flow. */
+@media (max-width: 620px) {
+  body.preview-theatre .portfolio-shell {
+    height: auto;
+    min-height: 100svh;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+  body.preview-theatre .portfolio-feature,
+  body.preview-theatre .portfolio-feature--reverse {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: auto;
+    overflow: visible;
+    scroll-snap-align: none;
+    background: var(--feature-bg, #11151c);
+  }
+  body.preview-theatre .portfolio-feature__visual,
+  body.preview-theatre .portfolio-feature--reverse .portfolio-feature__visual {
+    position: relative;
+    inset: auto;
+    order: 1;
+    width: 100%;
+    height: 44svh;
+    min-height: 280px;
+    max-height: none;
+    flex: none;
+    background: #ccd4de;
+  }
+  body.preview-theatre .portfolio-feature__visual::after {
+    background: linear-gradient(0deg, rgba(1, 4, 8, .18), transparent 42%);
+  }
+  body.preview-theatre .portfolio-feature__visual img { object-position: center 42%; }
+  body.preview-theatre #device .portfolio-feature__visual img,
+  body.preview-theatre #ots .portfolio-feature__visual img,
+  body.preview-theatre #kst .portfolio-feature__visual img { object-position: center center; }
+  body.preview-theatre .portfolio-feature__content,
+  body.preview-theatre .portfolio-feature--reverse .portfolio-feature__content {
+    position: relative;
+    order: 2;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 28px 20px 26px;
+    justify-content: flex-start;
+    overflow: visible;
+    background: var(--feature-bg, #11151c);
+    color: inherit;
+  }
+  body.preview-theatre #device,
+  body.preview-theatre #market,
+  body.preview-theatre #stock,
+  body.preview-theatre #nanhai,
+  body.preview-theatre #kst { color: var(--portfolio-ink); }
+  body.preview-theatre #device .portfolio-feature__content,
+  body.preview-theatre #market .portfolio-feature__content,
+  body.preview-theatre #stock .portfolio-feature__content,
+  body.preview-theatre #nanhai .portfolio-feature__content,
+  body.preview-theatre #kst .portfolio-feature__content { color: var(--portfolio-ink); }
+  body.preview-theatre #device .portfolio-feature__content .portfolio-kicker,
+  body.preview-theatre #market .portfolio-feature__content .portfolio-kicker,
+  body.preview-theatre #stock .portfolio-feature__content .portfolio-kicker,
+  body.preview-theatre #nanhai .portfolio-feature__content .portfolio-kicker,
+  body.preview-theatre #kst .portfolio-feature__content .portfolio-kicker { color: var(--feature-accent); }
+  body.preview-theatre #device .portfolio-feature__copy,
+  body.preview-theatre #market .portfolio-feature__copy,
+  body.preview-theatre #stock .portfolio-feature__copy,
+  body.preview-theatre #nanhai .portfolio-feature__copy,
+  body.preview-theatre #kst .portfolio-feature__copy { color: #4c5561; }
+  body.preview-theatre #device .portfolio-text-link,
+  body.preview-theatre #market .portfolio-text-link,
+  body.preview-theatre #stock .portfolio-text-link,
+  body.preview-theatre #nanhai .portfolio-text-link,
+  body.preview-theatre #kst .portfolio-text-link { color: var(--feature-accent); }
+  body.preview-theatre #device .portfolio-feature__identity h2,
+  body.preview-theatre #market .portfolio-feature__identity h2,
+  body.preview-theatre #stock .portfolio-feature__identity h2,
+  body.preview-theatre #nanhai .portfolio-feature__identity h2,
+  body.preview-theatre #kst .portfolio-feature__identity h2 {
+    color: var(--portfolio-ink);
+    text-shadow: none;
+  }
+  body.preview-theatre #voyant-consult .contact-actions {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    z-index: 1;
+    justify-content: flex-end;
+    width: 100%;
+    padding: 12px 20px 26px;
+    background: var(--portfolio-paper);
+  }
+  body.preview-theatre #voyant-consult .chat-launch,
+  body.preview-theatre #voyant-consult .wa-launch {
+    min-height: 40px;
+    padding: 8px 11px;
+    font-size: 12px;
+  }
+  body.preview-theatre .portfolio-feature__identity { margin: 12px 0 7px; }
+  body.preview-theatre .portfolio-feature__identity h2 { font-size: clamp(42px, 13vw, 62px); }
+  body.preview-theatre .portfolio-feature__role { margin-bottom: 12px; font-size: 14px; }
+  body.preview-theatre .portfolio-feature__copy {
+    max-width: 34em;
+    color: color-mix(in srgb, currentColor 78%, transparent);
+    font-size: 15px;
+    line-height: 1.68;
+    text-shadow: none;
+  }
+  body.preview-theatre .portfolio-feature__actions { margin-top: 20px; gap: 8px 16px; }
+  body.preview-theatre .portfolio-button { min-height: 46px; padding-inline: 17px; font-size: 13px; }
+  body.preview-theatre .portfolio-text-link { min-height: 44px; font-size: 13px; }
+  body.preview-theatre .portfolio-feature::before {
+    position: static;
+    order: 4;
+    padding: 0 20px 12px;
+    color: color-mix(in srgb, currentColor 72%, transparent);
+  }
+  body.preview-theatre .portfolio-theatre-tail {
+    position: relative;
+    inset: auto;
+    order: 3;
+    width: 100%;
+    min-height: 70px;
+    padding: 10px 20px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--feature-bg, #11151c);
+    color: inherit;
+  }
+  body.preview-theatre .portfolio-theatre-tail__track {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 3px;
+  }
+  body.preview-theatre .portfolio-theatre-tail__track a {
+    width: auto;
+    min-width: 0;
+    height: 30px;
+    flex: 1 1 0;
+  }
+  body.preview-theatre .portfolio-theatre-tail__next { flex: 0 0 auto; min-height: 44px; gap: 7px; }
+  body.preview-theatre .portfolio-theatre-tail__next img { display: none; }
+  body.preview-theatre .portfolio-theatre-tail__next span { gap: 1px; }
+  body.preview-theatre .portfolio-theatre-tail__next small { font-size: 9px; }
+  body.preview-theatre .portfolio-theatre-tail__next b { font-size: 12px; }
+  body.preview-theatre .portfolio-theatre-tail__next svg { width: 18px; height: 18px; }
+}
