@@ -7,6 +7,9 @@
 .playwright-mcp/
 hero-preview.html
 
+# 4K HLS 流媒体：仅允许 ≤25MiB 的 m3u8 / m4s / init.mp4 上线 CF Pages；大体积完整 MP4 走 GitHub Release
+media/veinscope/*/VeinScope-*.mp4
+
 # 站点根目录会直接公开。客户报价仅限本地交付。
 *报价*
 *報價*
