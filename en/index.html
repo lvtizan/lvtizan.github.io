@@ -702,6 +702,307 @@
     opacity: 1;
     box-shadow: 0 12px 34px rgba(67, 97, 255, 0.65);
   }
+  .apple-tab-badge {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: rgba(67, 97, 255, 0.16);
+    color: #5b7cff;
+    line-height: 1.2;
+  }
+  .apple-tab-pill.active .apple-tab-badge {
+    background: rgba(67, 97, 255, 0.22);
+    color: var(--accent-primary);
+  }
+  .hero-video-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #04070d;
+    overflow: hidden;
+  }
+  .hero-video-stage[hidden],
+  .apple-screen-viewport[hidden] {
+    display: none !important;
+  }
+  .hero-preview-video,
+  .hero-main-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .hero-preview-video {
+    object-fit: cover;
+    z-index: 1;
+  }
+  .hero-main-video {
+    object-fit: contain;
+    background: #04070d;
+    z-index: 6;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .hero-video-stage.is-playing .hero-main-video {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .hero-video-stage.is-playing .hero-preview-video,
+  .hero-video-stage.is-playing .hero-preview-overlay {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .hero-preview-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: linear-gradient(180deg, rgba(4, 7, 13, 0.16) 0%, rgba(4, 7, 13, 0.08) 42%, rgba(4, 7, 13, 0.84) 100%);
+    cursor: pointer;
+    transition: opacity 0.25s ease;
+  }
+  .hero-play-btn {
+    position: absolute;
+    top: 46%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 24px 13px 14px;
+    border-radius: 999px;
+    background: rgba(10, 15, 28, 0.78);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65);
+    transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+    white-space: nowrap;
+  }
+  .hero-preview-overlay:hover .hero-play-btn {
+    transform: translate(-50%, -50%) scale(1.04);
+    background: rgba(48, 89, 237, 0.92);
+    border-color: rgba(163, 195, 255, 0.7);
+  }
+  .hero-play-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+  .hero-play-circle::after {
+    content: "";
+    border-style: solid;
+    border-width: 6.5px 0 6.5px 10.5px;
+    border-color: transparent transparent transparent #0c1220;
+    margin-left: 3px;
+  }
+  .hero-video-foot {
+    position: absolute;
+    left: 22px;
+    right: 22px;
+    bottom: 18px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+  }
+  .hero-video-foot .apple-screen-project-meta {
+    position: static;
+    max-width: min(68%, 560px);
+  }
+  .hero-case-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 15px;
+    border-radius: 999px;
+    background: rgba(14, 18, 30, 0.8);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    flex: none;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+  .hero-case-link:hover {
+    background: #3059ed;
+    border-color: rgba(163, 195, 255, 0.65);
+    transform: translateY(-1px);
+  }
+  .hero-stream-hud {
+    position: relative;
+    z-index: 8;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 14px;
+    background: #0c111b;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .hero-video-stage.is-playing {
+    aspect-ratio: auto;
+  }
+  .hero-video-stage.is-playing .hero-stream-hud {
+    display: flex;
+  }
+  .hero-video-stage.is-playing .hero-main-video {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    height: auto;
+  }
+  .hero-hud-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(16, 168, 107, 0.24);
+    color: #34ebb0;
+    border: 1px solid rgba(52, 235, 176, 0.45);
+    backdrop-filter: blur(10px);
+    white-space: nowrap;
+  }
+  .hero-hud-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+  }
+  .hero-hud-ctrl .qbar {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 999px;
+    background: rgba(15, 21, 34, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(10px);
+  }
+  .hero-hud-ctrl .qbar[hidden] {
+    display: none;
+  }
+  .hero-hud-ctrl .qbtn {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 5px 9px;
+    border-radius: 999px;
+    border: none;
+    background: transparent;
+    color: #b7c6da;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .hero-hud-ctrl .qbtn:hover {
+    color: #fff;
+  }
+  .hero-hud-ctrl .qbtn.active {
+    background: #3059ed;
+    color: #fff;
+  }
+  .hero-hud-link,
+  .hero-hud-close {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(15, 21, 34, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #e2eaf6;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .hero-hud-link:hover,
+  .hero-hud-close:hover {
+    background: rgba(48, 89, 237, 0.88);
+    color: #fff;
+  }
+  @media (max-width: 640px) {
+    .hero-play-btn {
+      top: 38%;
+      padding: 8px 14px 8px 9px;
+      font-size: 12px;
+      gap: 8px;
+    }
+    .hero-play-circle {
+      width: 26px;
+      height: 26px;
+    }
+    .hero-play-circle::after {
+      border-width: 4.5px 0 4.5px 7.5px;
+      margin-left: 2px;
+    }
+    .hero-video-foot {
+      left: 12px;
+      right: 12px;
+      bottom: 10px;
+      gap: 8px;
+      align-items: center;
+    }
+    .hero-video-foot .apple-screen-project-meta {
+      min-width: 0;
+      max-width: none;
+      flex: 1;
+    }
+    .hero-video-foot .apple-screen-project-kicker {
+      font-size: 8.5px;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hero-video-foot .apple-screen-project-title {
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hero-case-link {
+      padding: 6px 10px;
+      font-size: 11px;
+    }
+    .hero-stream-hud {
+      padding: 7px 8px;
+      gap: 6px;
+    }
+    .hero-hud-badge {
+      font-size: 10px;
+      padding: 4px 7px;
+    }
+    .hero-hud-link {
+      display: none;
+    }
+    .hero-hud-ctrl .qbtn {
+      font-size: 10px;
+      padding: 4px 6px;
+    }
+    .hero-hud-close {
+      font-size: 11px;
+      padding: 4px 8px;
+    }
+  }
   @media (max-width: 640px) {
     .apple-screen-project-meta { left: 14px; bottom: 14px; max-width: 56%; }
     .apple-screen-project-kicker { font-size: 8px; margin-bottom: 3px; }
@@ -2386,17 +2687,18 @@
 <p class="apple-hero-lead">We work with your team to map workflows, design interfaces and build products, from mobile apps to industrial inspection systems.</p>
 <div class="apple-device-stage">
 <div aria-label="Choose a project" class="apple-tabs-bar" role="group">
-<button aria-pressed="true" class="apple-tab-pill active" data-img="/uploads/webp/avatar-showcase.webp" data-kind="Mobile App · AI Emotional Chat" data-title="AVATAR — AI Companion App" data-url="/en/work/avatar/" type="button">
+<button aria-pressed="true" class="apple-tab-pill active" data-img="/uploads/webp/veinscope-film-poster-en.webp" data-kind="2D/3D Measurement Software · 4K Demo" data-mode="video" data-title="VeinScope — Industrial Endoscope" data-url="/en/work/veinscope/" type="button">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+<span>Industrial Endoscope</span>
+<span class="apple-tab-badge">4K</span>
+</button>
+<button aria-pressed="false" class="apple-tab-pill" data-img="/uploads/webp/avatar-showcase.webp" data-kind="Mobile App · AI Emotional Chat" data-title="AVATAR — AI Companion App" data-url="/en/work/avatar/" type="button">
 <svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><rect height="20" rx="3" width="14" x="5" y="2"></rect><line x1="12" x2="12.01" y1="18" y2="18"></line></svg>
 <span>Mobile Apps</span>
 </button>
 <button aria-pressed="false" class="apple-tab-pill" data-img="/uploads/webp/c-epaifa-portfolio-lg.webp?v=fulfillment-conveyor-20261121" data-kind="B2B Commerce App" data-title="Epaifa — Cross-border Supply Chain App" data-url="/en/work/epaifa/" type="button">
 <svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" x2="21" y1="6" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
 <span>B2B Commerce</span>
-</button>
-<button aria-pressed="false" class="apple-tab-pill" data-img="/uploads/webp/veinscope-onsite1.webp" data-kind="2D/3D Measurement Software" data-title="VeinScope — Industrial Endoscope" data-url="/en/work/veinscope/" type="button">
-<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
-<span>Industrial Endoscope</span>
 </button>
 <button aria-pressed="false" class="apple-tab-pill" data-img="/uploads/webp/tarmeer-admin-saas.webp" data-kind="Building Materials Platform" data-title="Tarmeer — Multinational B2B Platform" data-url="/en/work/tarmeer/" type="button">
 <svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><rect height="14" rx="2" width="20" x="2" y="3"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></svg>
@@ -2409,7 +2711,29 @@
 </div>
 <div class="apple-device-frame" id="appleDeviceFrame">
 <div class="apple-device-bezel">
-<a class="apple-screen-viewport" href="/en/work/avatar/" id="appleHeroLink">
+<div class="hero-video-stage" data-hls="/media/veinscope/en/master.m3u8" data-hls-local="/media/veinscope/en/master.m3u8" data-mp4="https://github.com/lvtizan/lvtizan.github.io/releases/download/veinscope-v6-media/VeinScope-YOYANT-en-1080p.mp4" data-mp4-fallback="/uploads/veinscope-demo-blue.mp4" data-poster="/uploads/webp/veinscope-film-poster-en.webp" id="appleHeroVideoStage">
+<div class="hero-stream-hud">
+<span class="hero-hud-badge" data-stream-status="">4K Adaptive Stream</span>
+<div class="hero-hud-ctrl">
+<div class="qbar" data-quality-bar="" hidden=""></div>
+<a class="hero-hud-link" href="/en/work/veinscope/">Case study →</a>
+<button class="hero-hud-close" id="appleHeroExitPlay" type="button">Exit ×</button>
+</div>
+</div>
+<video autoplay="" class="hero-preview-video" id="appleHeroPreview" loop="" muted="" playsinline="" poster="/uploads/webp/veinscope-film-poster-en.webp" preload="metadata"><source src="/uploads/veinscope-hero-preview-en.mp4" type="video/mp4"/></video>
+<video class="hero-main-video" controls="" id="appleHeroStream" playsinline="" preload="none"></video>
+<div class="hero-preview-overlay" id="appleHeroOverlay">
+<button aria-label="Play VeinScope 4K full demo video" class="hero-play-btn" id="appleHeroPlayBtn" type="button"><span aria-hidden="true" class="hero-play-circle"></span><span>Play 4K Full Demo · 109s</span></button>
+<div class="hero-video-foot">
+<div class="apple-screen-project-meta">
+<span class="apple-screen-project-kicker">2D/3D Measurement Software · 4K Demo</span>
+<strong class="apple-screen-project-title">VeinScope — Industrial Endoscope</strong>
+</div>
+<a class="hero-case-link" href="/en/work/veinscope/">View case study →</a>
+</div>
+</div>
+</div>
+<a class="apple-screen-viewport" hidden="" href="/en/work/avatar/" id="appleHeroLink">
 <img alt="AVATAR — AI Companion App" class="apple-screen-img" id="appleHeroImg" src="/uploads/webp/avatar-showcase.webp"/>
 <div class="apple-screen-project-meta">
 <span class="apple-screen-project-kicker" id="appleProjectKicker">Mobile App · AI Emotional Chat</span>
@@ -2836,16 +3160,86 @@
 
   const tabs = Array.from(document.querySelectorAll('.apple-tab-pill'));
   const frame = document.getElementById('appleDeviceFrame');
+  const heroLink = document.getElementById('appleHeroLink');
+  const videoStage = document.getElementById('appleHeroVideoStage');
+  const previewVideo = document.getElementById('appleHeroPreview');
+  const streamVideo = document.getElementById('appleHeroStream');
+  const overlay = document.getElementById('appleHeroOverlay');
+  const exitBtn = document.getElementById('appleHeroExitPlay');
+  let heroPlayer = null;
+
+  if (previewVideo && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    previewVideo.removeAttribute('autoplay');
+    previewVideo.pause();
+  }
+
+  function ensureHeroPlayer() {
+    if (heroPlayer || !videoStage || !streamVideo || !window.YoyantHlsPlayer) return heroPlayer;
+    const d = videoStage.dataset;
+    heroPlayer = window.YoyantHlsPlayer.createAdaptivePlayer({
+      video: streamVideo,
+      hlsUrl: d.hls,
+      hlsLocalUrl: d.hlsLocal,
+      mp4Url: d.mp4,
+      mp4LocalUrl: d.mp4Local,
+      mp4FallbackUrl: d.mp4Fallback,
+      poster: d.poster,
+      statusEl: videoStage.querySelector('[data-stream-status]'),
+      qualityBar: videoStage.querySelector('[data-quality-bar]'),
+      english: true
+    });
+    return heroPlayer;
+  }
+
+  function startHeroVideo() {
+    if (!videoStage) return;
+    if (previewVideo) previewVideo.pause();
+    videoStage.classList.add('is-playing');
+    const ctrl = ensureHeroPlayer();
+    if (ctrl) ctrl.start();
+  }
+
+  function stopHeroVideo(resumePreview) {
+    if (!videoStage) return;
+    if (heroPlayer) heroPlayer.pause();
+    videoStage.classList.remove('is-playing');
+    if (resumePreview && previewVideo && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      previewVideo.play().catch(() => {});
+    }
+  }
+
+  if (overlay) {
+    overlay.addEventListener('click', event => {
+      if (event.target.closest('a')) return;
+      startHeroVideo();
+    });
+  }
+  if (exitBtn) {
+    exitBtn.addEventListener('click', () => stopHeroVideo(true));
+  }
+
   function showProject(tab) {
     for (const button of tabs) {
       button.classList.toggle('active', button === tab);
       button.setAttribute('aria-pressed', String(button === tab));
     }
     const project = tab.dataset;
+    if (project.mode === 'video' && videoStage) {
+      heroLink.hidden = true;
+      videoStage.hidden = false;
+      if (!videoStage.classList.contains('is-playing') && previewVideo && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        previewVideo.play().catch(() => {});
+      }
+      return;
+    }
+    stopHeroVideo(false);
+    if (previewVideo) previewVideo.pause();
+    if (videoStage) videoStage.hidden = true;
+    heroLink.hidden = false;
     const image = document.getElementById('appleHeroImg');
     image.src = project.img;
     image.alt = project.title;
-    document.getElementById('appleHeroLink').href = project.url;
+    heroLink.href = project.url;
     document.getElementById('appleProjectKicker').textContent = project.kind;
     document.getElementById('appleProjectTitle').textContent = project.title;
   }
@@ -2853,6 +3247,7 @@
   let startX;
   frame.addEventListener('touchstart', event => { startX = event.touches[0].clientX; }, {passive:true});
   frame.addEventListener('touchend', event => {
+    if (videoStage && videoStage.classList.contains('is-playing')) return;
     const delta = event.changedTouches[0].clientX - startX;
     if (Math.abs(delta) > 40) {
       const index = tabs.findIndex(tab => tab.classList.contains('active'));
@@ -2860,6 +3255,7 @@
     }
   }, {passive:true});
 </script>
+<script defer="" src="/assets/hls-player.js"></script>
 <script defer="" src="/assets/consult-widget.js?v=20260916-wa"></script>
 </body>
 </html>

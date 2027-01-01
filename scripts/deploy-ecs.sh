@@ -32,6 +32,7 @@ EXCLUDES=(
   --exclude 'hero-preview.html'
   --exclude '.DS_Store'
   --exclude 'uploads/*.png'   # PNG 母版留在 git，不占服务器带宽
+  --exclude 'media/'          # 4K HLS 流媒体切片包独立同步（不随站点 rsync --delete 误删）
 )
 
 # sshpass 有就用（免交互），没有就走正常 ssh 提示

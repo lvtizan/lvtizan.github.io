@@ -294,14 +294,13 @@ class Analytics(unittest.TestCase):
                 gallery.locator('[data-close]').click()
                 gallery.wait_for(state='hidden')
 
-                video = page.locator('dialog.demofilm video')
+                video = page.locator('#film .film-stage video')
                 self.assertFalse(video.evaluate('v => v.src || v.currentSrc || !!v.querySelector("source[src]")'))
-                self.assertFalse(any(urlsplit(req.url).path.lower().endswith('.mp4') for req in requests))
-                with page.expect_request(lambda req: req.resource_type == 'media') as request:
+                self.assertFalse(any(urlsplit(req.url).path.lower().endswith(('.mp4', '.m3u8', '.m4s')) for req in requests))
+                with page.expect_request(lambda req: urlsplit(req.url).path.lower().endswith(('.m3u8', '.mp4'))) as request:
                     page.locator('[data-play]').click()
-                page.locator('dialog.demofilm[open] video').wait_for()
-                self.assertTrue(urlsplit(request.value.url).path.lower().endswith('.mp4'))
-                self.assertEqual(video.evaluate('v => v.currentSrc'), request.value.url)
+                page.locator('#film .film-stage.is-playing video').wait_for()
+                self.assertTrue(urlsplit(request.value.url).path.lower().endswith(('.m3u8', '.mp4')))
                 self.assertFalse(self.errors)
 
     def test_veinscope_footer(self):
