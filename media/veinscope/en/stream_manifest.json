@@ -1,0 +1,53 @@
+{
+  "lang": "en",
+  "master": "out/YOYANT_VeinScope_3D_Metrology_4K_EN.mp4",
+  "hls_root": "/Users/kp/Code/endoscope/promo-film-yoyant/web-stream/en",
+  "poster_kb": 312.9,
+  "download_mp4_mb": 58.39,
+  "variants": [
+    {
+      "name": "4k_av1",
+      "res": "3840x2160",
+      "fps": "30.000",
+      "codecs": "av01.0.12M.10,mp4a.40.2",
+      "avg": 7505966,
+      "peak": 11783647,
+      "bytes": 102456442,
+      "segs": 55,
+      "uri": "4k_av1/index.m3u8"
+    },
+    {
+      "name": "4k_hevc",
+      "res": "3840x2160",
+      "fps": "30.000",
+      "codecs": "hvc1.2.4.L150.B0,mp4a.40.2",
+      "avg": 9506817,
+      "peak": 13202030,
+      "bytes": 129768058,
+      "segs": 55,
+      "uri": "4k_hevc/index.m3u8"
+    },
+    {
+      "name": "1080p_h264",
+      "res": "1920x1080",
+      "fps": "30.000",
+      "codecs": "avc1.640029,mp4a.40.2",
+      "avg": 3879404,
+      "peak": 6025135,
+      "bytes": 52953868,
+      "segs": 55,
+      "uri": "1080p_h264/index.m3u8"
+    },
+    {
+      "name": "720p_h264",
+      "res": "1280x720",
+      "fps": "30.000",
+      "codecs": "avc1.4d401f,mp4a.40.2",
+      "avg": 1456213,
+      "peak": 2300369,
+      "bytes": 19877311,
+      "segs": 55,
+      "uri": "720p_h264/index.m3u8"
+    }
+  ]
+}
